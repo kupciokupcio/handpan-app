@@ -19,10 +19,17 @@ button,select{background:#2b323b;border:0;border-radius:8px;padding:8px 12px}
 button.on{background:#d29922;color:#000}
 #stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px}
 svg{max-height:100%;max-width:100%;width:100%}
-.pad{fill:#252c35;stroke:#4a5563;stroke-width:2}
-.padt{fill:var(--mu);font-size:15px;text-anchor:middle;pointer-events:none}
-.pad.L{fill:var(--L);stroke:#fff}.pad.R{fill:var(--R);stroke:#fff}
+.pad{fill:url(#padg);stroke:#3d4957;stroke-width:2}.pad.silv{fill:url(#padSilv);stroke:#8f9ba8}
+.padt{fill:#e6edf3;font-weight:600;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#090d12;stroke-width:3px}
+.pad.L{fill:var(--L)!important;stroke:#fff;stroke-width:3.5}.pad.R{fill:#38a6ff!important;stroke:#fff;stroke-width:3.5}
 .pad.g{opacity:.55}
+[hidden]{display:none!important}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:12px;z-index:20}
+.mbox{background:var(--card);border:1px solid #3a4350;border-radius:12px;padding:14px;width:min(440px,100%);max-height:90dvh;overflow-y:auto;display:grid;gap:10px}
+.mbox h2{margin:0;font-size:16px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}
+.mrow select{padding:6px 8px;min-width:74px}
 .rim{fill:none;stroke-width:5;stroke-dasharray:6 4;opacity:0}
 .rim.L{stroke:var(--L);opacity:1}.rim.R{stroke:var(--R);opacity:1}
 #info{padding:4px 10px;text-align:center;min-height:44px}
@@ -59,11 +66,14 @@ svg{max-height:100%;max-width:100%;width:100%}
 <header>
  <h1>Handpan D Kurd</h1>
  <select id="mode"><option value="10">9+1 (10)</option><option value="12">11+1 (12)</option></select>
+ <button id="rot" title="Odwróć o 180°">⇅ 180°</button>
+ <button id="tune" title="Dźwięki padów">🎵</button>
  <button id="met" class="on">Metronom</button>
 </header>
+<div id="modal" hidden></div>
 <div id="stage"><svg id="svg" viewBox="0 0 400 400"></svg></div>
 <div id="side">
-<div id="info"><div id="cur">Wybierz rytm i naciśnij Start</div><div id="legend">🟩 lewa ręka · 🟦 prawa ręka · przerywany okrąg = bok (rim) · przygaszony = ghost · Cz.N = fragment do nauki · 🎓 = nauka po kawałku (4× część, potem łączenie)<span class="pc"> · Spacja start/stop, ↑↓ tempo, ←→ rytm, M metronom, 1-9/0 części</span></div></div>
+<div id="info"><div id="cur">Wybierz rytm i naciśnij Start</div><div id="legend">🟩 lewa ręka · 🟦 prawa ręka · przerywany okrąg = bok (rim) · przygaszony = ghost · Cz.N = fragment do nauki · 🎓 = nauka po kawałku (4× część, potem łączenie)<span class="pc"> · Spacja start/stop, ↑↓ tempo, ←→ rytm, M metronom, R 180°, 1-9/0 części</span></div></div>
 <div id="tab"></div>
 <div id="ctl">
  <div class="row"><select id="lvl" style="flex:1"><option value="0">Wszystkie poziomy</option><option value="1">★ Bardzo łatwe</option><option value="2">★★ Łatwe</option><option value="3">★★★ Trudniejsze</option></select><span id="cnt" style="color:var(--mu);font-size:13px"></span></div>
@@ -75,31 +85,61 @@ svg{max-height:100%;max-width:100%;width:100%}
 </div>
 <script src="rhythms.js"></script>
 <script>
-const NOTES={D3:146.83,F3:174.61,G3:196,A3:220,Bb3:233.08,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,C5:523.25};
-const LAYOUT={
- 10:{ding:'D3',inner:[],ring:['A3','Bb3','C4','D4','E4','F4','G4','A4','C5']},
- 12:{ding:'D3',inner:['F3','G3'],ring:['A3','Bb3','C4','D4','E4','F4','G4','A4','C5']}
-};
-let pads=[],mode=10,cur=null,playing=false,metOn=true;
+const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function freq(n){
+ const m=/^([A-G])(b|#)?(\d)$/.exec(n);
+ if(!m)return 0;
+ const semi=SEMI[m[1]]+(m[2]==='b'?-1:m[2]==='#'?1:0);
+ return 440*Math.pow(2,((+m[3]+1)*12+semi-69)/12);
+}
+const SLOTS=[
+ {x:200,y:200,r:34,side:'C',def:'D3',lbl:'Ding'},
+ {x:200,y:336,r:41,side:'R',def:'A3',lbl:'R1 (dół)'},
+ {x:104,y:296,r:37,side:'L',def:'Bb3',lbl:'R2'},
+ {x:296,y:296,r:36,side:'R',def:'C4',lbl:'R3'},
+ {x:64,y:202,r:33,side:'L',def:'D4',lbl:'R4'},
+ {x:336,y:202,r:32,side:'R',def:'E4',lbl:'R5'},
+ {x:84,y:110,r:28,side:'L',def:'F4',lbl:'R6'},
+ {x:316,y:110,r:27,side:'R',def:'G4',lbl:'R7'},
+ {x:156,y:48,r:21,side:'L',def:'A4',lbl:'R8'},
+ {x:244,y:48,r:20,side:'R',def:'C5',lbl:'R9'},
+ {x:160,y:114,r:23,side:'L',def:'D5',lbl:'Wewn. L',silver:true},
+ {x:240,y:114,r:23,side:'R',def:'E5',lbl:'Wewn. P'}
+];
+let pads=[],mode=10,cur=null,playing=false,metOn=true,flip=localStorage.getItem('hp_flip')==='1';
 const $=id=>document.getElementById(id),svg=$('svg');
+function getNotes(m=mode){
+ const cnt=m===12?12:10,defs=SLOTS.slice(0,cnt).map(s=>s.def);
+ try{
+  const raw=localStorage.getItem('hp_notes_'+m);
+  if(raw){const arr=JSON.parse(raw);if(Array.isArray(arr)&&arr.length===cnt&&arr.every(n=>freq(n)>0))return arr}
+ }catch{}
+ return defs;
+}
 function build(){
- const lay=LAYOUT[mode];pads=[];
- pads.push({n:lay.ding,x:200,y:200,r:46,side:'C'});
- lay.inner.forEach((n,i)=>{const s=i?'R':'L',a=(90+(i?-1:1)*42)*Math.PI/180;pads.push({n,x:200+Math.cos(a)*90,y:200+Math.sin(a)*90,r:26,side:s})});
- lay.ring.forEach((n,i)=>{const s=i%2==0?'R':'L',j=Math.floor(i/2),off=j>=4?180:22+j*32;const a=(90+(s=='R'?-off:off))*Math.PI/180;
-  pads.push({n,x:200+Math.cos(a)*150,y:200+Math.sin(a)*150,r:30,side:s})});
- pads.forEach((p,i)=>p.i=i);
- pads.left=pads.filter(p=>p.side=='L'||p.i==0&&false);pads.right=pads.filter(p=>p.side=='R');
- svg.innerHTML='<circle cx="200" cy="200" r="195" fill="#1a1f26" stroke="#3a4350" stroke-width="3"/>'+pads.map(p=>
-  `<g><circle id="pad${p.i}" class="pad" cx="${p.x}" cy="${p.y}" r="${p.r}" data-i="${p.i}"/><circle id="rim${p.i}" class="rim" cx="${p.x}" cy="${p.y}" r="${p.r+4}"/><text class="padt" x="${p.x}" y="${p.y+5}">${p.n}</text></g>`).join('');
- svg.querySelectorAll('.pad').forEach(e=>e.addEventListener('pointerdown',ev=>{ev.preventDefault();ac();tone(NOTES[pads[+e.dataset.i].n],0,'n')}));
+ const cnt=mode===12?12:10,notes=getNotes(mode);
+ $('rot').classList.toggle('on',flip);
+ pads=SLOTS.slice(0,cnt).map((s,i)=>({
+  i,n:notes[i],x:flip?400-s.x:s.x,y:flip?400-s.y:s.y,r:s.r,
+  side:s.side==='C'?'C':(flip?(s.side==='L'?'R':'L'):s.side),silver:!!s.silver
+ }));
+ pads.left=pads.filter(p=>p.side=='L');pads.right=pads.filter(p=>p.side=='R');
+ const defs='<defs><radialGradient id="shell"><stop offset="0%" stop-color="#2b3640"/><stop offset="82%" stop-color="#121820"/><stop offset="100%" stop-color="#06090d"/></radialGradient><radialGradient id="zone"><stop offset="0%" stop-color="#2ca3d4"/><stop offset="62%" stop-color="#14597d"/><stop offset="100%" stop-color="#092436"/></radialGradient><radialGradient id="padg"><stop offset="0%" stop-color="#242e38"/><stop offset="100%" stop-color="#0e1318"/></radialGradient><radialGradient id="padSilv"><stop offset="0%" stop-color="#7d8a96"/><stop offset="65%" stop-color="#4f5b66"/><stop offset="100%" stop-color="#1a2129"/></radialGradient><radialGradient id="dimple"><stop offset="0%" stop-color="#3e4c59"/><stop offset="100%" stop-color="#12181f"/></radialGradient></defs>';
+ svg.innerHTML=defs+'<circle cx="200" cy="200" r="194" fill="url(#shell)" stroke="#070a0e" stroke-width="6"/><circle cx="200" cy="200" r="190" fill="none" stroke="#2d3742" stroke-width="1.5"/><circle cx="200" cy="200" r="58" fill="url(#zone)" opacity="0.9" pointer-events="none"/>'+pads.map(p=>{
+  const inner=p.i===0
+   ?'<circle cx="200" cy="200" r="25" fill="none" stroke="#0a1017" stroke-width="1.8" opacity="0.7" pointer-events="none"/><circle cx="200" cy="200" r="16" fill="none" stroke="#0a1017" stroke-width="1.8" opacity="0.7" pointer-events="none"/><circle cx="200" cy="200" r="8" fill="none" stroke="#0a1017" stroke-width="1.8" opacity="0.7" pointer-events="none"/>'
+   :`<circle cx="${p.x}" cy="${p.y}" r="${(p.r*0.4).toFixed(1)}" fill="url(#dimple)" opacity="0.55" pointer-events="none"/>`;
+  const fs=p.r>=32?15:p.r>=23?13:11;
+  return `<g><circle id="pad${p.i}" class="pad${p.silver?' silv':''}" cx="${p.x}" cy="${p.y}" r="${p.r}" data-i="${p.i}"/>${inner}<circle id="rim${p.i}" class="rim" cx="${p.x}" cy="${p.y}" r="${p.r+4}"/><text class="padt" x="${p.x}" y="${p.y+5}" style="font-size:${fs}px">${p.n}</text></g>`;
+ }).join('');
+ svg.querySelectorAll('.pad').forEach(e=>e.addEventListener('pointerdown',ev=>{ev.preventDefault();ac();tone(freq(pads[+e.dataset.i].n),0,'n')}));
  if(cur){compile();renderParts();renderTab();markRange();q=[];clearPads()}
 }
 // ---- pattern compile ----
 function pick(arr,k){return arr[k%arr.length]}
 function compile(){
  const r=cur,ev=new Array(r.pat.length).fill(null);let k=0;
- const L=pads.filter(p=>p.side=='L'),R=pads.filter(p=>p.side=='R');
+ const L=pads.filter(p=>p.side=='L').sort((a,b)=>freq(a.n)-freq(b.n)),R=pads.filter(p=>p.side=='R').sort((a,b)=>freq(a.n)-freq(b.n));
  const hasLow=/[xo]/.test(r.pat),hasX=r.pat.includes('X');
  for(let s=0;s<r.pat.length;s++){
   const c=r.pat[s];if(c=='-')continue;
@@ -209,7 +249,7 @@ function dt(){return 60/$('bpm').value/cur.spb}
 function sched(){const c=ac();if(nextT<c.currentTime-.1)nextT=c.currentTime+.05;
  while(nextT<c.currentTime+.15){const e=cur.ev[step],t=nextT-c.currentTime;
   if(metOn&&step%cur.spb==0)click(Math.max(t,0),step===range[0]);
-  if(e)tone(NOTES[e.pad.n],Math.max(t,0),e.type);
+  if(e)tone(freq(e.pad.n),Math.max(t,0),e.type);
   q.push({at:nextT,step,e,st:auto?stageIdx:-1,lp:loops});nextT+=dt();step++;
   if(step>=range[1]){
    step=range[0];loops++;
@@ -246,9 +286,49 @@ $('bpm').oninput=e=>$('bv').textContent=e.target.value+' BPM';
 $('m').onclick=()=>{$('bpm').value--;$('bpm').oninput({target:$('bpm')})};
 $('p').onclick=()=>{$('bpm').value++;$('bpm').oninput({target:$('bpm')})};
 $('met').onclick=()=>{metOn=!metOn;$('met').classList.toggle('on',metOn)};
+function openTune(){
+ const mod=$('modal'),cnt=mode===12?12:10,notes=getNotes(mode);
+ const all=[];
+ for(let o=3;o<=5;o++){
+  const names=o<5?['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B']:['C','C#','D','Eb','E','F','F#','G'];
+  names.forEach(x=>all.push(x+o));
+ }
+ mod.textContent='';
+ const box=document.createElement('div');box.className='mbox';
+ const h=document.createElement('h2');h.textContent=`Dźwięki padów (${mode===12?'11+1':'9+1'})`;box.appendChild(h);
+ const sels=[];
+ if(mode===12){
+  const pr=document.createElement('div');pr.className='row';pr.style.flexWrap='wrap';
+  const mkP=(txt,a,b)=>{const bt=document.createElement('button');bt.textContent=txt;bt.onclick=()=>{if(sels[10])sels[10].value=a;if(sels[11])sels[11].value=b};pr.appendChild(bt)};
+  mkP('Wysokie przy dingu (D5 + E5)','D5','E5');
+  mkP('Niskie przy dingu (F3 + G3)','F3','G3');
+  box.appendChild(pr);
+ }
+ const grid=document.createElement('div');grid.className='mgrid';
+ SLOTS.slice(0,cnt).forEach((s,i)=>{
+  const row=document.createElement('div');row.className='mrow';
+  const sp=document.createElement('span');sp.textContent=s.lbl;
+  const sel=document.createElement('select');
+  all.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)});
+  if(!all.includes(notes[i])){const o=document.createElement('option');o.value=notes[i];o.textContent=notes[i];sel.appendChild(o)}
+  sel.value=notes[i];sels.push(sel);
+  row.appendChild(sp);row.appendChild(sel);grid.appendChild(row);
+ });
+ box.appendChild(grid);
+ const act=document.createElement('div');act.className='row';
+ const mkA=(txt,cls,fn)=>{const bt=document.createElement('button');bt.textContent=txt;if(cls)bt.className=cls;bt.style.flex='1';bt.onclick=fn;act.appendChild(bt)};
+ mkA('Zapisz','on',()=>{localStorage.setItem('hp_notes_'+mode,JSON.stringify(sels.map(s=>s.value)));mod.hidden=true;build()});
+ mkA('Domyślne','',()=>{localStorage.removeItem('hp_notes_'+mode);mod.hidden=true;build()});
+ mkA('Anuluj','',()=>{mod.hidden=true});
+ box.appendChild(act);mod.appendChild(box);mod.hidden=false;
+}
+$('rot').onclick=()=>{flip=!flip;localStorage.setItem('hp_flip',flip?'1':'0');build()};
+$('tune').onclick=openTune;
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').hidden=true};
 $('lvl').onchange=populate;
 $('mode').onchange=e=>{mode=+e.target.value;build()};
 document.addEventListener('keydown',e=>{
+ if(!$('modal').hidden){if(e.key==='Escape')$('modal').hidden=true;return}
  const tag=e.target&&e.target.tagName;
  if(tag==='SELECT'||tag==='INPUT')return;
  if(e.code==='Space'){e.preventDefault();$('play').click()}
@@ -261,6 +341,7 @@ document.addEventListener('keydown',e=>{
   const s=$('list'),i=s.selectedIndex+(e.key==='ArrowRight'?1:-1);
   if(i>=0&&i<s.options.length){s.selectedIndex=i;s.dispatchEvent(new Event('change'))}
  }else if(e.key==='m'||e.key==='M'){$('met').click()}
+ else if(e.key==='r'||e.key==='R'){$('rot').click()}
  else if(e.key==='0'){const b=$('pAll');if(b)b.click()}
  else if(/^[1-9]$/.test(e.key)){const b=$('p'+(+e.key-1));if(b)b.click()}
 });
