@@ -76,7 +76,7 @@ svg{max-height:100%;max-width:100%;height:100%;width:auto}
 <div id="info"><div id="cur">Wybierz utwór i naciśnij Start</div><div id="desc"></div><div id="legend">🟩 lewa ręka · 🟦 prawa ręka · 🟩🟦 obie naraz · przerywany okrąg = bok (rim/slap) · przygaszony = ghost · Cz.N = fragment · 🎓 = po kawałku (4×)<span class="pc"> · Spacja start/stop, ↑↓ tempo, ←→ utwór, M metronom, R 180°, 1-9/0 części</span></div></div>
 <div id="tab"></div>
 <div id="ctl">
- <div class="row"><select id="lvl" style="flex:1"><option value="0">Wszystkie poziomy</option><option value="1">★ Bardzo łatwe</option><option value="2">★★ Łatwe</option><option value="3">★★★ Trudniejsze</option></select><span id="cnt" style="color:var(--mu);font-size:13px"></span></div>
+ <div class="row"><select id="lvl" style="flex:1;min-width:0"><option value="0">Wszystkie poziomy</option><option value="1">★ Bardzo łatwe</option><option value="2">★★ Łatwe</option><option value="3">★★★ Trudniejsze</option></select><select id="fam" style="flex:1;min-width:0"><option value="">Wszystkie kategorie</option></select><span id="cnt" style="color:var(--mu);font-size:12px;white-space:nowrap"></span></div>
  <select id="list"></select>
  <div class="row" id="parts" style="flex-wrap:wrap"></div>
  <div class="row"><button id="m">−</button><input id="bpm" type="range" min="30" max="200" value="70"><button id="p">+</button><span id="bv" style="width:70px;text-align:right">70 BPM</span></div>
@@ -217,11 +217,15 @@ function markRange(r=range){
   el.classList.toggle('off',b<=r[0]||a>=r[1]);
  });
 }
+function initFams(){
+ const fams=[...new Set(RHYTHMS.map(r=>r.fam))].sort((a,b)=>a.localeCompare(b,'pl'));
+ $('fam').innerHTML='<option value="">Wszystkie kategorie</option>'+fams.map(f=>`<option value="${f}">${f}</option>`).join('');
+}
 function populate(){
- const lv=+$('lvl').value;
- const items=RHYTHMS.map((r,i)=>({r,i})).filter(x=>!lv||x.r.lvl===lv);
+ const lv=+$('lvl').value,fm=$('fam').value;
+ const items=RHYTHMS.map((r,i)=>({r,i})).filter(x=>(!lv||x.r.lvl===lv)&&(!fm||x.r.fam===fm));
  $('list').innerHTML=items.map(({r,i})=>`<option value="${i}">${stars(r.lvl)} ${rname(r)} (${r.bars.length} t.) [${r.fam}]</option>`).join('');
- $('cnt').textContent=`(${items.length} utworów)`;
+ $('cnt').textContent=`(${items.length})`;
  if(items.length)sel(items[0].i);
  if(playing){q=[];clearPads();step=range[0];loops=0;shownStage=-2;nextT=Math.max(nextT,ctx.currentTime+.05)}
 }
@@ -341,6 +345,7 @@ $('rot').onclick=()=>{flip=!flip;localStorage.setItem('hp_flip',flip?'1':'0');bu
 $('tune').onclick=openTune;
 $('modal').onclick=e=>{if(e.target===$('modal'))$('modal').hidden=true};
 $('lvl').onchange=populate;
+$('fam').onchange=populate;
 $('mode').onchange=e=>{mode=+e.target.value;build()};
 document.addEventListener('keydown',e=>{
  if(!$('modal').hidden){if(e.key==='Escape')$('modal').hidden=true;return}
@@ -360,7 +365,7 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='0'){const b=$('pAll');if(b)b.click()}
  else if(/^[1-9]$/.test(e.key)){const b=$('p'+(+e.key-1));if(b)b.click()}
 });
-build();populate();
+build();initFams();populate();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
