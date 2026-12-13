@@ -73,7 +73,7 @@ svg{max-height:100%;max-width:100%;height:100%;width:auto}
 <div id="modal" hidden></div>
 <div id="stage"><svg id="svg" viewBox="0 0 400 400"></svg></div>
 <div id="side">
-<div id="info"><div id="cur">Wybierz utwór i naciśnij Start</div><div id="desc"></div><div id="legend">🟩 lewa ręka · 🟦 prawa ręka · 🟩🟦 obie naraz · przerywany okrąg = bok (rim/slap) · przygaszony = ghost · Cz.N = fragment · 🎓 = po kawałku (4×)<span class="pc"> · Spacja start/stop, ↑↓ tempo, ←→ utwór, M metronom, R 180°, 1-9/0 części</span></div></div>
+<div id="info"><div id="cur">Wybierz utwór i naciśnij Start</div><div id="desc"></div><div id="legend">🟩 lewa ręka · 🟦 prawa ręka · 🟩🟦 obie naraz · przerywany okrąg = bok (rim/slap) · przygaszony = ghost · Cz.N = fragment · 🎓 = po kawałku (4×)<span class="pc"> · Spacja start/stop, ↑↓ tempo, ←→ utwór, M metronom, R 180°, 1-9/0 części</span> · Dźwięki: Spacedrum (DIY e-HandPan, CC BY 4.0)</div></div>
 <div id="tab"></div>
 <div id="ctl">
  <div class="row"><select id="lvl" style="flex:1;min-width:0"><option value="0">Wszystkie poziomy</option><option value="1">★ Bardzo łatwe</option><option value="2">★★ Łatwe</option><option value="3">★★★ Trudniejsze</option></select><select id="fam" style="flex:1;min-width:0"><option value="">Wszystkie kategorie</option></select><span id="cnt" style="color:var(--mu);font-size:12px;white-space:nowrap"></span></div>
@@ -251,15 +251,131 @@ function renderTab(){
  setInfo();
 }
 // ---- audio ----
-let ctx,out,noiseBuf;function ac(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createDynamicsCompressor();const mg=ctx.createGain();mg.gain.value=.8;out.connect(mg);mg.connect(ctx.destination);noiseBuf=ctx.createBuffer(1,2205,44100);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}if(ctx.state=='suspended')ctx.resume();return ctx}
-function tone(f,t,type){const c=ac(),T=c.currentTime+t;
- const g=c.createGain();g.connect(out);
- const amp=type=='g'?.18:type=='s'?.3:.5,dec=type=='s'?.25:type=='g'?.5:1.8;
- g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(amp,T+.005);g.gain.exponentialRampToValueAtTime(.0008,T+dec);
- [[1,1],[2,.35],[3,.12]].forEach(([m,a])=>{const o=c.createOscillator(),og=c.createGain();o.frequency.value=f*m;og.gain.value=a;o.connect(og);og.connect(g);o.start(T);o.stop(T+dec+.05)});
- if(type=='s'){const s=c.createBufferSource(),ng=c.createGain();ng.gain.value=.25;s.buffer=noiseBuf;s.connect(ng);ng.connect(out);s.start(T)}
+const SNOTES=['A3','Bb3','B3','C4','Db4','D4','Eb4','E4','F4','Gb4','G4','Ab4','A4','Bb4'].map(n=>[n,freq(n)]);
+const sRaw={},sBufs={};
+let ctx,out,noteBus,noiseBuf,sLoading=false;
+function prefetchSamples(){
+ SNOTES.forEach(([n])=>{
+  if(sRaw[n])return;
+  sRaw[n]=fetch('samples/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+ });
 }
-function click(t,acc){const c=ac(),T=c.currentTime+t,o=c.createOscillator(),g=c.createGain();o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(.25,T);g.gain.exponentialRampToValueAtTime(.001,T+.05);o.connect(g);g.connect(out);o.start(T);o.stop(T+.06)}
+function loadSamples(){
+ if(sLoading||!ctx)return;
+ sLoading=true;
+ prefetchSamples();
+ SNOTES.forEach(([n])=>{
+  Promise.resolve(sRaw[n]).then(ab=>ab&&ctx.decodeAudioData(ab.slice(0))).then(buf=>{if(buf)sBufs[n]=buf}).catch(()=>{});
+ });
+}
+function pickSample(f){
+ let best=null,minD=Infinity;
+ for(const [n,sf] of SNOTES){
+  const buf=sBufs[n];
+  if(!buf)continue;
+  const d=Math.abs(Math.log2(f/sf));
+  if(d<minD){minD=d;best={buf,rate:f/sf}}
+ }
+ return best;
+}
+function mkIR(c){
+ const len=Math.floor(c.sampleRate*1.1),ir=c.createBuffer(2,len,c.sampleRate),fade=Math.floor(c.sampleRate*0.012);
+ for(let ch=0;ch<2;ch++){
+  const d=ir.getChannelData(ch);let lp=0;
+  for(let i=0;i<len;i++){
+   const env=Math.exp(-3.6*i/len)*(i<fade?i/fade:1);
+   lp=0.72*lp+0.28*(Math.random()*2-1);
+   d[i]=lp*env;
+  }
+ }
+ return ir;
+}
+function ac(){
+ if(!ctx){
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  out=ctx.createDynamicsCompressor();
+  out.threshold.value=-12;out.knee.value=18;out.ratio.value=4;out.attack.value=0.005;out.release.value=0.15;
+  const mg=ctx.createGain();mg.gain.value=.85;out.connect(mg);mg.connect(ctx.destination);
+  noteBus=ctx.createGain();
+  const dry=ctx.createGain();dry.gain.value=1.0;
+  const wet=ctx.createGain();wet.gain.value=0.24;
+  const conv=ctx.createConvolver();conv.buffer=mkIR(ctx);
+  noteBus.connect(dry);dry.connect(out);
+  noteBus.connect(wet);wet.connect(conv);conv.connect(out);
+  const nlen=Math.floor(ctx.sampleRate*0.06);
+  noiseBuf=ctx.createBuffer(1,nlen,ctx.sampleRate);
+  const nd=noiseBuf.getChannelData(0);for(let i=0;i<nlen;i++)nd[i]=(Math.random()*2-1)*(1-i/nlen);
+  loadSamples();
+ }
+ if(ctx.state=='suspended')ctx.resume();
+ return ctx;
+}
+function tone(f,t,type){
+ const c=ac(),T=c.currentTime+Math.max(t,0),pick=pickSample(f);
+ if(type==='s'){
+  [950,2600].forEach((bf,i)=>{
+   const ns=c.createBufferSource(),flt=c.createBiquadFilter(),ng=c.createGain();
+   ns.buffer=noiseBuf;flt.type='bandpass';flt.frequency.value=bf;flt.Q.value=i?4.5:3.5;
+   ng.gain.setValueAtTime(.45,T);ng.gain.exponentialRampToValueAtTime(.001,T+.038);
+   ns.connect(flt);flt.connect(ng);ng.connect(noteBus);ns.start(T);ns.stop(T+.05);
+  });
+  const o=c.createOscillator(),og=c.createGain();
+  o.type='triangle';o.frequency.setValueAtTime(1500,T);o.frequency.exponentialRampToValueAtTime(850,T+.025);
+  og.gain.setValueAtTime(.14,T);og.gain.exponentialRampToValueAtTime(.001,T+.03);
+  o.connect(og);og.connect(noteBus);o.start(T);o.stop(T+.04);
+  if(pick){
+   const bs=c.createBufferSource(),hp=c.createBiquadFilter(),bg=c.createGain();
+   bs.buffer=pick.buf;bs.playbackRate.value=pick.rate;
+   hp.type='highpass';hp.frequency.value=500;
+   bg.gain.setValueAtTime(.22,T);bg.gain.exponentialRampToValueAtTime(.001,T+.11);
+   bs.connect(hp);hp.connect(bg);bg.connect(noteBus);bs.start(T);bs.stop(T+.12);
+  }
+  return;
+ }
+ const jit=0.96+Math.random()*0.08;
+ if(pick){
+  const bs=c.createBufferSource(),g=c.createGain();
+  bs.buffer=pick.buf;bs.playbackRate.value=pick.rate;
+  if(type==='g'){
+   const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1700;
+   g.gain.setValueAtTime(.001,T);g.gain.linearRampToValueAtTime(.34*jit,T+.003);
+   g.gain.exponentialRampToValueAtTime(.001,T+.42);
+   bs.connect(lp);lp.connect(g);g.connect(noteBus);bs.start(T);bs.stop(T+.45);
+  }else{
+   g.gain.setValueAtTime(.001,T);g.gain.linearRampToValueAtTime(.95*jit,T+.002);
+   bs.connect(g);g.connect(noteBus);bs.start(T);
+  }
+  if(f<195){
+   const sub=c.createOscillator(),sg=c.createGain(),sa=(type==='g'?.06:.16)*jit;
+   sub.type='sine';sub.frequency.value=f;
+   sg.gain.setValueAtTime(0,T);sg.gain.linearRampToValueAtTime(sa,T+.015);
+   sg.gain.exponentialRampToValueAtTime(.0008,T+1.5);
+   sub.connect(sg);sg.connect(noteBus);sub.start(T);sub.stop(T+1.55);
+  }
+  return;
+ }
+ const amp=(type==='g'?.2:.45)*jit,sc=type==='g'?.5:1;
+ [[1,1,1.6],[2,.34,.7],[3,.12,.32]].forEach(([m,w,dec])=>{
+  const o=c.createOscillator(),og=c.createGain(),d=dec*sc;
+  o.frequency.value=f*m;
+  og.gain.setValueAtTime(0,T);og.gain.linearRampToValueAtTime(amp*w,T+.012);
+  og.gain.exponentialRampToValueAtTime(.0008,T+d);
+  o.connect(og);og.connect(noteBus);o.start(T);o.stop(T+d+.05);
+ });
+}
+function click(t,acc){
+ const c=ac(),T=c.currentTime+Math.max(t,0),amp=acc?.22:.14;
+ const o=c.createOscillator(),g=c.createGain();
+ o.type=acc?'triangle':'sine';
+ o.frequency.setValueAtTime(acc?920:660,T);o.frequency.exponentialRampToValueAtTime(acc?720:520,T+.032);
+ g.gain.setValueAtTime(amp,T);g.gain.exponentialRampToValueAtTime(.001,T+.045);
+ o.connect(g);g.connect(out);o.start(T);o.stop(T+.05);
+ const ns=c.createBufferSource(),bp=c.createBiquadFilter(),ng=c.createGain();
+ ns.buffer=noiseBuf;bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=3;
+ ng.gain.setValueAtTime(amp*.25,T);ng.gain.exponentialRampToValueAtTime(.001,T+.015);
+ ns.connect(bp);bp.connect(ng);ng.connect(out);ns.start(T);ns.stop(T+.02);
+}
+prefetchSamples();
 // ---- sequencer ----
 let step=0,nextT=0,timer,q=[];
 function dt(){return 60/$('bpm').value/cur.spb}
