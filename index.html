@@ -270,7 +270,7 @@ function initFams(){
  const otherFams=Object.keys(counts).filter(f=>!f.startsWith('Test 1:1')&&!f.startsWith('Wymyślone Neo')).sort((a,b)=>a.localeCompare(b,'pl'));
  const opt=f=>`<option value="${f}">${f} (${counts[f]})</option>`;
  let html=`<option value="">Wszystkie kategorie (${ALL.length})</option>`;
- if(testFams.length)html+=`<optgroup label="✅ Test 1:1 YT (z ekranu filmu)">${testFams.map(opt).join('')}</optgroup>`;
+ if(testFams.length)html+=`<optgroup label="✅ Prawdziwe lekcje YT 1:1 (z transkrypcji)">${testFams.map(opt).join('')}</optgroup>`;
  if(neoFams.length)html+=`<optgroup label="📺 Kursy YT (Wymyślone Neo)">${neoFams.map(opt).join('')}</optgroup>`;
  if(otherFams.length)html+=`<optgroup label="🥁 Pozostałe rytmy">${otherFams.map(opt).join('')}</optgroup>`;
  $('fam').innerHTML=html;
