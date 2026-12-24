@@ -108,6 +108,439 @@ const YT_COURSES = [
       "R:3+R:7 R:5g R:9 | R:5s R:7 R:3g"
     ]
   },
+  {
+    "name": "06. Malte Marten – Favorite Pattern 1:1 (podstawa, 4:11)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 80,
+    "beats": 5,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=WDfrrr912dw&t=251s",
+    "desc": "100% dosłowny zapis z transkrypcji Malte Martena (1:01–4:52): razem-R-L-R | razem-R-L-R | razem-R (10 uderzeń/takt). Akordy: L 4+6 / R 9 → L 1+3 / R 7 → L 2+4 / R 8 → L 2+4 / R 8.",
+    "bars": [
+      "L:4+L:6+R:9 R:9 | L:4+L:6 R:9 | L:4+L:6+R:9 R:9 | L:4+L:6 R:9 | L:4+L:6+R:9 R:9",
+      "L:1+L:3+R:7 R:7 | L:1+L:3 R:7 | L:1+L:3+R:7 R:7 | L:1+L:3 R:7 | L:1+L:3+R:7 R:7",
+      "L:2+L:4+R:8 R:8 | L:2+L:4 R:8 | L:2+L:4+R:8 R:8 | L:2+L:4 R:8 | L:2+L:4+R:8 R:8",
+      "L:2+L:4+R:8 R:8 | L:2+L:4 R:8 | L:2+L:4+R:8 R:8 | L:2+L:4 R:8 | L:2+L:4+R:8 R:8"
+    ]
+  },
+  {
+    "name": "07. Malte Marten – Favorite Pattern 1:1 (wariacja, 5:19)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 84,
+    "beats": 5,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=WDfrrr912dw&t=319s",
+    "desc": "100% dosłowna wariacja z filmu Malte Martena (5:54–6:24): tylko ostatnie uderzenie prawej ręki w każdym takcie zmienia nutę: 9→8, 7→9, 8→6, 8→6.",
+    "bars": [
+      "L:4+L:6+R:9 R:9 | L:4+L:6 R:9 | L:4+L:6+R:9 R:9 | L:4+L:6 R:9 | L:4+L:6+R:9 R:8",
+      "L:1+L:3+R:7 R:7 | L:1+L:3 R:7 | L:1+L:3+R:7 R:7 | L:1+L:3 R:7 | L:1+L:3+R:7 R:9",
+      "L:2+L:4+R:8 R:8 | L:2+L:4 R:8 | L:2+L:4+R:8 R:8 | L:2+L:4 R:8 | L:2+L:4+R:8 R:6",
+      "L:2+L:4+R:8 R:8 | L:2+L:4 R:8 | L:2+L:4+R:8 R:8 | L:2+L:4 R:8 | L:2+L:4+R:8 R:6"
+    ]
+  },
+  {
+    "name": "08. Malte Marten – Uplifting Pattern 1:1 (3:15)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 84,
+    "beats": 4,
+    "spb": 4,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=lFtUAiRqGDk&t=195s",
+    "desc": "Dosłowny pattern z transkrypcji (1:28–3:42): naprzemiennie R–L–R–L. 8-4-9-6 (×4) → 5-1-7-3 (×4) → 6-2-8-4 (×8).",
+    "bars": [
+      "R:8 L:4 R:9 L:6 | R:8 L:4 R:9 L:6 | R:8 L:4 R:9 L:6 | R:8 L:4 R:9 L:6",
+      "R:5 L:1 R:7 L:3 | R:5 L:1 R:7 L:3 | R:5 L:1 R:7 L:3 | R:5 L:1 R:7 L:3",
+      "R:6 L:2 R:8 L:4 | R:6 L:2 R:8 L:4 | R:6 L:2 R:8 L:4 | R:6 L:2 R:8 L:4",
+      "R:6 L:2 R:8 L:4 | R:6 L:2 R:8 L:4 | R:6 L:2 R:8 L:4 | R:6 L:2 R:8 L:4"
+    ]
+  },
+  {
+    "name": "09. Malte Marten – The Trance Groove 1:1 (2:23)",
+    "fam": "Test 1:1 YT",
+    "lvl": 1,
+    "bpm": 90,
+    "beats": 4,
+    "spb": 4,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=VIoHvJncSjU&t=143s",
+    "desc": "Dosłowny zapis (1:23–3:11): ciągłe R–L–R–L. 8× lewa strona (D-2-4-2), potem 8× prawa strona (D-1-3-1).",
+    "bars": [
+      "R:D L:2 R:4 L:2 | R:D L:2 R:4 L:2 | R:D L:2 R:4 L:2 | R:D L:2 R:4 L:2",
+      "R:D L:2 R:4 L:2 | R:D L:2 R:4 L:2 | R:D L:2 R:4 L:2 | R:D L:2 R:4 L:2",
+      "R:D L:1 R:3 L:1 | R:D L:1 R:3 L:1 | R:D L:1 R:3 L:1 | R:D L:1 R:3 L:1",
+      "R:D L:1 R:3 L:1 | R:D L:1 R:3 L:1 | R:D L:1 R:3 L:1 | R:D L:1 R:3 L:1"
+    ]
+  },
+  {
+    "name": "10. Malte Marten – Trance Groove wariacja 4→5→6 (4:48)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 92,
+    "beats": 4,
+    "spb": 4,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=VIoHvJncSjU&t=288s",
+    "desc": "Wariacja melodyczna (4:48–5:05): prawa ręka przechodzi po kolejnych polach 4 → 5 → 6 → 3.",
+    "bars": [
+      "R:D L:2 R:4 L:2 | R:D L:2 R:4 L:2 | R:D L:2 R:4 L:2 | R:D L:2 R:4 L:2",
+      "R:D L:1 R:5 L:1 | R:D L:1 R:5 L:1 | R:D L:1 R:5 L:1 | R:D L:1 R:5 L:1",
+      "R:D L:2 R:6 L:2 | R:D L:2 R:6 L:2 | R:D L:2 R:6 L:2 | R:D L:2 R:6 L:2",
+      "R:D L:1 R:3 L:1 | R:D L:1 R:3 L:1 | R:D L:1 R:3 L:1 | R:D L:1 R:3 L:1"
+    ]
+  },
+  {
+    "name": "11. Malte Marten – Progresja 1: Bb–Gm 3-3-2 (1:58)",
+    "fam": "Test 1:1 YT",
+    "lvl": 1,
+    "bpm": 84,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=V7DYY05gUT0&t=118s",
+    "desc": "Progresja 1 w 3-3-2 (1:16–2:32): Bb (F+2+4) → Gm (G+2+4). Na 10-polowym D Kurd dolne F/G zastąpiono górnymi 6 (F4) i 7 (G4).",
+    "bars": [
+      "L:6 L:2 | L:4 L:6 | L:2 L:4 | L:2 L:4",
+      "L:6 L:2 | L:4 L:6 | L:2 L:4 | L:2 L:4",
+      "R:7 L:2 | L:4 R:7 | L:2 L:4 | L:2 L:4",
+      "R:7 L:2 | L:4 R:7 | L:2 L:4 | L:2 L:4"
+    ]
+  },
+  {
+    "name": "12. Malte Marten – Progresja 2: Bb–Gm–Dm–C 3-3-2 (5:08)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 86,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=V7DYY05gUT0&t=308s",
+    "desc": "Progresja 2 w 3-3-2 (4:50–5:10): Bb (6,2,4) → Gm (7,2,4) → Dm (1,4,6 dosłownie) → C (7,3,5). Dolne F/G zastąpione 6/7.",
+    "bars": [
+      "L:6 L:2 | L:4 L:6 | L:2 L:4 | L:2 L:4",
+      "R:7 L:2 | L:4 R:7 | L:2 L:4 | L:2 L:4",
+      "R:1 L:4 | L:6 R:1 | L:4 L:6 | L:4 L:6",
+      "R:7 R:3 | R:5 R:7 | R:3 R:5 | R:3 R:5"
+    ]
+  },
+  {
+    "name": "13. Malte Marten – Progresja 3: Bb–C–Am–Bb 3-3-2 (9:10)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 88,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=V7DYY05gUT0&t=550s",
+    "desc": "Progresja 3 w 3-3-2 (8:41–9:10): Bb (6,2,4) → C (7,3,5) → Am (1,3,5 dosłownie) → Bb (6,2,4). Dolne F/G zastąpione 6/7.",
+    "bars": [
+      "L:6 L:2 | L:4 L:6 | L:2 L:4 | L:2 L:4",
+      "R:7 R:3 | R:5 R:7 | R:3 R:5 | R:3 R:5",
+      "R:1 R:3 | R:5 R:1 | R:3 R:5 | R:3 R:5",
+      "L:6 L:2 | L:4 L:6 | L:2 L:4 | L:2 L:4"
+    ]
+  },
+  {
+    "name": "14. Amy Naylor – Pattern 1: Keep Flowing 3-3-3-3-4 (0:00)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 80,
+    "beats": 4,
+    "spb": 4,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=-lLZ6Z_-6QE&t=0s",
+    "desc": "Dosłowny wzorzec 3+3+3+3+4 = 16 szesnastek w 4/4 na trójkącie D, 1, 3 z końcówką „tak – pauza – 2 ghosty (R-R-L)”.",
+    "bars": [
+      "R:1 L:3 R:D L:1 | R:3 L:D R:1 L:3 | R:D L:1 R:3 L:D | R:1s - R:3g L:Dg",
+      "R:1 L:3 R:D L:1 | R:3 L:D R:1 L:3 | R:D L:1 R:3 L:D | R:1s - R:3g L:Dg",
+      "R:1 L:3 R:D L:1 | R:3 L:D R:1 L:3 | R:D L:1 R:3 L:D | R:1s - R:3g L:Dg",
+      "R:1 L:3 R:D L:1 | R:3 L:D R:1 L:3 | R:D L:1 R:3 L:D | R:1s - R:3g L:Dg"
+    ]
+  },
+  {
+    "name": "15. Amy Naylor – Pattern 2: Breathe 3/4 (6:38)",
+    "fam": "Test 1:1 YT",
+    "lvl": 1,
+    "bpm": 78,
+    "beats": 3,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=-lLZ6Z_-6QE&t=398s",
+    "desc": "Dosłowny walc 3/4 z filmu (7:09–8:49): F (1,3,6) → Am (L1, R3, R5) → Dm (R1, L4, L6) → Bb (R2, L4, L6).",
+    "bars": [
+      "R:1 - | R:3 - | L:6 -",
+      "R:1 - | R:3 - | L:6 -",
+      "L:1 - | R:3 - | R:5 -",
+      "L:1 - | R:3 - | R:5 -",
+      "R:1 - | L:4 - | L:6 -",
+      "R:1 - | L:4 - | L:6 -",
+      "R:2 - | L:4 - | L:6 -",
+      "R:2 - | L:4 - | L:6 -"
+    ]
+  },
+  {
+    "name": "16. Amy Naylor – Pattern 3: Shifted 3-3-2 (12:24)",
+    "fam": "Test 1:1 YT",
+    "lvl": 1,
+    "bpm": 82,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=-lLZ6Z_-6QE&t=744s",
+    "desc": "Dosłowny 3-3-2 (13:01–13:56): D-4-6 | D-4-6 | 4-6. Amy obraca handpan tak, by pole 4 było na wprost, i gra kciukami.",
+    "bars": [
+      "R:D L:4 | R:6 R:D | L:4 R:6 | L:4 R:6",
+      "R:D L:4 | R:6 R:D | L:4 R:6 | L:4 R:6",
+      "R:D L:4 | R:6 R:D | L:4 R:6 | L:4 R:6",
+      "R:D L:4 | R:6 R:D | L:4 R:6 | L:4 R:6"
+    ]
+  },
+  {
+    "name": "17. Amy Naylor – Pattern 4a: Flow State Paradiddle (17:49)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 84,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=-lLZ6Z_-6QE&t=1069s",
+    "desc": "Dosłowny paradiddle (17:52–19:11): R:D L:1 R:5 R:5 | L:1 R:D L:6 L:6 (R-L-R-R-L-R-L-L).",
+    "bars": [
+      "R:D L:1 | R:5 R:5 | L:1 R:D | L:6 L:6",
+      "R:D L:1 | R:5 R:5 | L:1 R:D | L:6 L:6",
+      "R:D L:1 | R:5 R:5 | L:1 R:D | L:6 L:6",
+      "R:D L:1 | R:5 R:5 | L:1 R:D | L:6 L:6"
+    ]
+  },
+  {
+    "name": "18. Amy Naylor – Pattern 4b: Paradiddle v1 + v2 (20:56)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 88,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=-lLZ6Z_-6QE&t=1256s",
+    "desc": "Dosłowne łączenie obu pozycji (20:56–23:16): 2× D-1-5-5-1-D-6-6, potem 2× D-2-7-7-2-D-6-6.",
+    "bars": [
+      "R:D L:1 | R:5 R:5 | L:1 R:D | L:6 L:6",
+      "R:D L:1 | R:5 R:5 | L:1 R:D | L:6 L:6",
+      "R:D L:2 | R:7 R:7 | L:2 R:D | L:6 L:6",
+      "R:D L:2 | R:7 R:7 | L:2 R:D | L:6 L:6"
+    ]
+  },
+  {
+    "name": "19. Amy Naylor – Pattern 5: Hope (24:10)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 78,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=-lLZ6Z_-6QE&t=1450s",
+    "desc": "Dosłowne akordy + 2-nutowa melodia ×2 (24:34–31:48): Dm (1+4)+5,6 → F (3+6)+7,8 → Am (3+5)+8,7 → Bb (2+4)+7,6.",
+    "bars": [
+      "R:1+L:4 - | R:5 L:6 | R:1+L:4 - | R:5 L:6",
+      "R:3+L:6 - | R:7 L:8 | R:3+L:6 - | R:7 L:8",
+      "L:3+R:5 - | L:8 R:7 | L:3+R:5 - | L:8 R:7",
+      "R:2+L:4 - | R:7 L:6 | R:2+L:4 - | R:7 L:6"
+    ]
+  },
+  {
+    "name": "20. Amy Naylor – Here Now Cz. 1: Akordy + knock (1:41)",
+    "fam": "Test 1:1 YT",
+    "lvl": 1,
+    "bpm": 68,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=x5fT8mxCSOE&t=101s",
+    "desc": "Dosłowna część 1 (1:41–2:32): Bb+G (L2+R7) + knock → A5 (L1+R5) + knock → D5 (4+6) + knock (×2).",
+    "bars": [
+      "L:2+R:7 - | R:7s - | - - | - -",
+      "L:1+R:5 - | R:5s - | - - | - -",
+      "L:4+L:6 - | R:4s - | - - | - -",
+      "L:4+L:6 - | R:4s - | - - | - -"
+    ]
+  },
+  {
+    "name": "21. Amy Naylor – Here Now Cz. 2: Groove i bas 1–2–3–4 (5:22)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 76,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=x5fT8mxCSOE&t=322s",
+    "desc": "Dosłowna część 2 (5:50–10:05): prawa Ding(1), Ding(2&), Tak(4); lewa 1(1), 2(3), 3(4). Takty 3–4 dokładają L:4 na „&” po każdym basie.",
+    "bars": [
+      "R:D+L:1 - | - R:D | L:2 - | R:Ds+L:3 -",
+      "R:D+L:1 - | - R:D | L:2 - | R:Ds+L:3 -",
+      "R:D+L:1 L:4 | - R:D | L:2 L:4 | R:Ds+L:3 L:4",
+      "R:D+L:1 L:4 | - R:D | L:2 L:4 | R:Ds+L:3 L:4"
+    ]
+  },
+  {
+    "name": "22. Amy Naylor – Here Now Cz. 3: Mostek Paradiddle 1&4 (13:35)",
+    "fam": "Test 1:1 YT",
+    "lvl": 3,
+    "bpm": 84,
+    "beats": 4,
+    "spb": 4,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=x5fT8mxCSOE&t=815s",
+    "desc": "Dosłowny mostek (13:35–17:52): paradiddle R-L-R-R-L-R-L-L na polach R:1 i L:4 (3× paradiddle + finałowe L:4 w 4. takcie).",
+    "bars": [
+      "R:1 L:4 R:1 R:1 | L:4 R:1 L:4 L:4 | R:1 L:4 R:1 R:1 | L:4 R:1 L:4 L:4",
+      "R:1 L:4 R:1 R:1 | L:4 R:1 L:4 L:4 | R:1 L:4 R:1 R:1 | L:4 R:1 L:4 L:4",
+      "R:1 L:4 R:1 R:1 | L:4 R:1 L:4 L:4 | R:1 L:4 R:1 R:1 | L:4 R:1 L:4 L:4",
+      "R:1 L:4 R:1 R:1 | L:4 R:1 L:4 L:4 | R:1 L:4 R:1 R:1 | L:4 - - -"
+    ]
+  },
+  {
+    "name": "23. Amy Naylor – 5 Grooves #1: Boom Bap (0:38)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 82,
+    "beats": 4,
+    "spb": 4,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=X1meJ7hBNbc&t=38s",
+    "desc": "Szkielet boom bap z filmu (1:48–4:56): 2× Ding na starcie, Tak na 2 i 4, ghost notes oraz podniesione 2 ghosty na „4&a”.",
+    "bars": [
+      "R:D - L:4g R:D | R:5s - L:4g R:1g | R:D - L:4g R:1g | R:5s - L:4g R:1g",
+      "R:D - L:4g R:D | R:5s - L:4g R:1g | R:D - L:4g R:1g | R:5s - L:4g R:1g",
+      "R:D - L:4g R:D | R:5s - L:4g R:1g | R:D - L:4g R:1g | R:5s - L:4 R:3",
+      "R:D - L:4g R:D | R:5s - L:4g R:1g | R:D - L:4g R:1g | R:5s - L:4 R:1"
+    ]
+  },
+  {
+    "name": "24. Amy Naylor – 5 Grooves #2: 6/8 Muted Ding (5:45)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 72,
+    "beats": 2,
+    "spb": 3,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=X1meJ7hBNbc&t=345s",
+    "desc": "Dosłowny szkielet 6/8 (6:14–9:43): otwarty Ding na 1, tłumiony Ding (Dg) na 2&, krawędź (Ds) na 4, bas: 1 → 2 → 3 → 2.",
+    "bars": [
+      "R:D L:1g R:Dg | R:Ds L:1g R:1g",
+      "R:D L:1g R:Dg | R:Ds L:1g R:1g",
+      "R:D L:2g R:Dg | R:Ds L:2g L:2g",
+      "R:D L:2g R:Dg | R:Ds L:2g L:2g",
+      "R:D R:3g R:Dg | R:Ds R:3g R:3g",
+      "R:D R:3g R:Dg | R:Ds R:3g R:3g",
+      "R:D L:2g R:Dg | R:Ds L:2g L:2g",
+      "R:D L:1g R:Dg | R:Ds L:1g R:1g"
+    ]
+  },
+  {
+    "name": "25. Amy Naylor – 5 Grooves #4: Flipped 16th Groove (20:39)",
+    "fam": "Test 1:1 YT",
+    "lvl": 3,
+    "bpm": 84,
+    "beats": 4,
+    "spb": 4,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=X1meJ7hBNbc&t=1239s",
+    "desc": "Dosłowny szkielet 16-tkowy (20:51–24:43): na 1 akord A+D (R:1+L:4), pauza 1e, na 2 i 2e dwa Taki (w taktach 3–4 wariacja R:3 L:4), na 3 i 4 Ding + ghosty.",
+    "bars": [
+      "R:1+L:4 - R:1g L:4g | R:5s L:4s R:1g L:4g | R:D L:4g R:1g L:4g | R:D L:4g R:1g L:4g",
+      "R:1+L:4 - R:1g L:4g | R:5s L:4s R:1g L:4g | R:D L:4g R:1g L:4g | R:D L:4g R:1g L:4g",
+      "R:1+L:4 - R:1g L:4g | R:3 L:4 R:1g L:4g | R:D L:4g R:1g L:4g | R:D L:4g R:1g L:4g",
+      "R:1+L:4 - R:1g L:4g | R:3 L:4 R:1g L:4g | R:D L:4g R:1g L:4g | R:D L:4g R:1g L:4g"
+    ]
+  },
+  {
+    "name": "26. Amy Naylor – Only Beginning: Am & Gm + slap na 3 (0:14)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 74,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=ttI5S0lQNyU&t=14s",
+    "desc": "Dosłowne akordy z utworu (0:14–0:45 i 5:56): Am (1+3+5) → Gm (2+4+7) z uderzeniem slap/tak na 3. miarę.",
+    "bars": [
+      "R:1+R:3+R:5 - | - - | R:5s - | - -",
+      "L:2+L:4+R:7 - | - - | R:7s - | - -",
+      "R:1+R:3+R:5 - | R:1+R:3+R:5 - | R:5s - | - -",
+      "L:2+L:4+R:7 - | L:2+L:4+R:7 - | R:7s - | - -"
+    ]
+  },
+  {
+    "name": "27. Mark Perry – The Groovy Turtle 1:1 (1:07)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 78,
+    "beats": 2,
+    "spb": 3,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=a1LkxK17WmA&t=67s",
+    "desc": "100% dosłowny 6-uderzeniowy wzorzec (1:07–4:45): „This is the turtle groove” = akord → R:D → L:muted D → R:tak → L:D → R:D. Takty: (1,4,6) → (1,3,5) → (4,6,8) → (1,3,5).",
+    "bars": [
+      "R:1+L:4+L:6 R:D L:Dg | R:Ds L:D R:D",
+      "L:1+R:3+R:5 R:D L:Dg | R:Ds L:D R:D",
+      "L:4+L:6+L:8 R:D L:Dg | R:Ds L:D R:D",
+      "L:1+R:3+R:5 R:D L:Dg | R:Ds L:D R:D"
+    ]
+  },
+  {
+    "name": "28. Mark Perry – Arpeggios Both Handed 1:1 (0:57)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 76,
+    "beats": 4,
+    "spb": 2,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=MQeEVRHApO0&t=57s",
+    "desc": "100% dosłowne arpeggia z double stroke (0:57–2:18): akord 1 (R:1, L:4–6, R:8 i powrót), akord 2 (L:1, R:3–5, L:8 i powrót).",
+    "bars": [
+      "R:1 L:4 | L:6 R:8 | R:8 L:6 | L:4 R:1",
+      "R:1 L:4 | L:6 R:8 | R:8 L:6 | L:4 R:1",
+      "L:1 R:3 | R:5 L:8 | L:8 R:5 | R:3 L:1",
+      "L:1 R:3 | R:5 L:8 | L:8 R:5 | R:3 L:1"
+    ]
+  },
+  {
+    "name": "29. David Kuckhermann – Backbeat Groove 1:1 (1:28)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 80,
+    "beats": 4,
+    "spb": 4,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=KJxG-p_iySM&t=88s",
+    "desc": "Dosłowny Step 2–3 (1:28–3:25): R Doom(1), R Slap(2), L 2×tak + bass, R Slap(4) wypełnione ghostami R-L-R-L.",
+    "bars": [
+      "R:D L:4g R:1g L:4g | R:5s L:4g R:1g L:4g | R:1g L:4s R:1g L:4s | R:5s L:4g R:1g L:4g",
+      "R:D L:4g R:1g L:4g | R:5s L:4g R:1g L:4g | R:1g L:4s R:1g L:D | R:5s L:4g R:1g L:4g",
+      "R:D L:4g R:1g L:4g | R:5s L:4g R:1g L:4g | R:1g L:4s R:1g L:D | R:5s L:4g R:1g L:4g",
+      "R:D L:4g R:1g L:4g | R:5s L:4g R:1g L:4g | R:1g L:4s R:1g L:D | R:5s L:4g R:1s L:4s"
+    ]
+  },
+  {
+    "name": "30. David Kuckhermann – Backbeat Melodia 5-6/7-8/7-6/5-4 (4:09)",
+    "fam": "Test 1:1 YT",
+    "lvl": 3,
+    "bpm": 84,
+    "beats": 4,
+    "spb": 4,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=KJxG-p_iySM&t=249s",
+    "desc": "Dosłowny Step 5 (4:09–5:25): ostatnie 2 szesnastki każdego taktu zastępują tuck melodią: 5-6 → 7-8 → 7-6 → 5-4.",
+    "bars": [
+      "R:D L:4g R:1g L:4g | R:5s L:4g R:1g L:4g | R:1g L:4s R:1g L:D | R:5s L:4g R:5 L:6",
+      "R:D L:4g R:1g L:4g | R:5s L:4g R:1g L:4g | R:1g L:4s R:1g L:D | R:5s L:4g R:7 L:8",
+      "R:D L:4g R:1g L:4g | R:5s L:4g R:1g L:4g | R:1g L:4s R:1g L:D | R:5s L:4g R:7 L:6",
+      "R:D L:4g R:1g L:4g | R:5s L:4g R:1g L:4g | R:1g L:4s R:1g L:D | R:5s L:4g R:5 L:4"
+    ]
+  },
 
 // =========================================================================
   // YT-01: Podstawy D Kurd (Mark Perry) — 6 lekcji

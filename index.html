@@ -292,7 +292,9 @@ function cellHtml(e,j){
  if(!e)return `<div class="c" id="c${j}"><b>·</b></div>`;
  const fmt=h=>h.pad.n+(h.type==='s'?'⊙':h.type==='g'?'·':'');
  if(e.length===1)return `<div class="c ${e[0].hand}" id="c${j}"><b>${e[0].hand}</b>${fmt(e[0])}</div>`;
- return `<div class="c RL" id="c${j}"><b>R+L</b>${e.map(fmt).join('+')}</div>`;
+ const hasL=e.some(h=>h.hand==='L'),hasR=e.some(h=>h.hand==='R');
+ const cls=hasL&&hasR?'RL':hasL?'L':'R',lbl=hasL&&hasR?'R+L':hasL?'L':'R';
+ return `<div class="c ${cls}" id="c${j}"><b>${lbl}</b>${e.map(fmt).join('+')}</div>`;
 }
 function renderTab(){
  const fs=frags(cur);
