@@ -179,11 +179,27 @@ function setInfo(){
  const extra=(cur.mode12&&mode===10)?' (tryb 9+1: D5/E5 przeniesione oktawę niżej)':'';
  $('desc').textContent=(cur.desc||'')+extra;
 }
-let range=[0,0],auto=false,stages=[],stageIdx=0,loops=0,shownStage=-2;const REPS=4;
+let range=[0,0],auto=false,stages=[],stageIdx=0,loops=0,shownStage=-2,selParts=new Set(),seq=[],seqIdx=0;const REPS=4;
 function frags(r){
  const bl=r.barLen,B=r.bars.length,stepBars=B<=4?1:2,fLen=stepBars*bl,out=[];
  for(let a=0;a<r.len;a+=fLen)out.push([a,Math.min(r.len,a+fLen)]);
  return out.length?out:[[0,r.len]];
+}
+function rebuildSeq(){
+ if(!cur){seq=[];return}
+ if(auto&&stages[stageIdx]){
+  const st=stages[stageIdx];seq=[];
+  for(let i=st.a;i<st.b;i++)seq.push(i);
+ }else if(selParts.size===0){
+  seq=[];for(let i=0;i<cur.len;i++)seq.push(i);
+ }else{
+  const fs=frags(cur);seq=[];
+  [...selParts].sort((a,b)=>a-b).forEach(k=>{
+   const f=fs[k];if(!f)return;
+   for(let i=f[0];i<f[1];i++)seq.push(i);
+  });
+ }
+ if(!seq.length){for(let i=0;i<cur.len;i++)seq.push(i)}
 }
 function buildStages(r){
  const fs=frags(r),len=r.len;
@@ -194,26 +210,38 @@ function buildStages(r){
  return st;
 }
 function resetPlayRange(){
- clearPads();
- if(playing){q=[];step=range[0];loops=0;shownStage=-2;nextT=Math.max(nextT,ctx.currentTime+.05)}
+ rebuildSeq();clearPads();seqIdx=0;
+ if(playing){q=[];loops=0;shownStage=-2;nextT=Math.max(nextT,ctx.currentTime+.05)}
 }
 function updatePartsUI(r=range){
  const fs=frags(cur),len=cur.len;
- const allBtn=$('pAll');if(allBtn)allBtn.classList.toggle('on',r[0]===0&&r[1]===len);
- fs.forEach(([a,b],k)=>{const bEl=$('p'+k);if(bEl)bEl.classList.toggle('on',r[0]===a&&r[1]===b)});
+ const allBtn=$('pAll');
  const ab=$('pAuto');if(ab)ab.classList.toggle('on',auto);
  const pst=$('pst');
- if(pst)pst.textContent=auto&&stages[stageIdx]?`${stages[stageIdx].label} · ${Math.min(loops+1,REPS)}/${REPS}`:'';
+ if(auto){
+  if(allBtn)allBtn.classList.toggle('on',r[0]===0&&r[1]===len);
+  fs.forEach(([a,b],k)=>{const bEl=$('p'+k);if(bEl)bEl.classList.toggle('on',r[0]===a&&r[1]===b)});
+  if(pst)pst.textContent=stages[stageIdx]?`${stages[stageIdx].label} · ${Math.min(loops+1,REPS)}/${REPS}`:'';
+ }else{
+  if(allBtn)allBtn.classList.toggle('on',selParts.size===0);
+  fs.forEach((_,k)=>{const bEl=$('p'+k);if(bEl)bEl.classList.toggle('on',selParts.has(k))});
+  if(pst)pst.textContent=selParts.size>0?'Wybrane: '+[...selParts].sort((a,b)=>a-b).map(k=>k+1).join('+'):'';
+ }
 }
 function renderParts(){
  const fs=frags(cur),len=cur.len,box=$('parts');
  box.innerHTML='';
  const mk=(txt,id,fn)=>{const b=document.createElement('button');b.textContent=txt;if(id)b.id=id;b.onclick=fn;box.appendChild(b);return b};
- mk('Całość','pAll',()=>{auto=false;range=[0,len];resetPlayRange();updatePartsUI();markRange()});
+ mk('Całość','pAll',()=>{auto=false;selParts.clear();range=[0,len];resetPlayRange();updatePartsUI();markRange()});
  if(fs.length>1){
-  fs.forEach(([a,b],k)=>mk('Cz.'+(k+1),'p'+k,()=>{auto=false;range=[a,b];resetPlayRange();updatePartsUI();markRange()}));
+  fs.forEach((_,k)=>mk('Cz.'+(k+1),'p'+k,()=>{
+   auto=false;
+   if(selParts.has(k))selParts.delete(k);else selParts.add(k);
+   if(selParts.size===fs.length)selParts.clear();
+   resetPlayRange();updatePartsUI();markRange();
+  }));
   mk('🎓 Po kawałku','pAuto',()=>{
-   auto=!auto;
+   auto=!auto;selParts.clear();
    if(auto){stages=buildStages(cur);stageIdx=0;loops=0;range=[stages[0].a,stages[0].b]}
    else range=[0,len];
    resetPlayRange();updatePartsUI();markRange();
@@ -224,8 +252,13 @@ function renderParts(){
 }
 function markRange(r=range){
  document.querySelectorAll('#tab .bar').forEach(el=>{
-  const a=+el.dataset.a,b=+el.dataset.b;
-  el.classList.toggle('off',b<=r[0]||a>=r[1]);
+  if(auto){
+   const a=+el.dataset.a,b=+el.dataset.b;
+   el.classList.toggle('off',b<=r[0]||a>=r[1]);
+  }else{
+   const k=+el.id.slice(1);
+   el.classList.toggle('off',selParts.size>0&&!selParts.has(k));
+  }
  });
 }
 function initFams(){
@@ -251,9 +284,9 @@ function populate(){
  $('list').innerHTML=items.map(({r,i})=>`<option value="${i}">${stars(r.lvl)} ${rname(r)} (${r.bars.length} t.)${hideFam?'':' ['+r.fam+']'}</option>`).join('');
  $('cnt').textContent=`(${items.length})`;
  if(items.length)sel(items[0].i);
- if(playing){q=[];clearPads();step=range[0];loops=0;shownStage=-2;nextT=Math.max(nextT,ctx.currentTime+.05)}
+ if(playing){q=[];clearPads();seqIdx=0;loops=0;shownStage=-2;nextT=Math.max(nextT,ctx.currentTime+.05)}
 }
-function sel(i){cur=ALL[i];compile();auto=false;stages=buildStages(cur);stageIdx=0;loops=0;shownStage=-2;range=[0,cur.len];renderParts();renderTab();markRange();
+function sel(i){cur=ALL[i];compile();auto=false;selParts.clear();stages=buildStages(cur);stageIdx=0;loops=0;shownStage=-2;range=[0,cur.len];rebuildSeq();seqIdx=0;renderParts();renderTab();markRange();
  $('bpm').value=cur.bpm;$('bv').textContent=cur.bpm+' BPM';}
 function cellHtml(e,j){
  if(!e)return `<div class="c" id="c${j}"><b>·</b></div>`;
@@ -416,16 +449,16 @@ prefetchSamples();
 let step=0,nextT=0,timer,q=[];
 function dt(){return 60/$('bpm').value/cur.spb}
 function sched(){const c=ac();if(nextT<c.currentTime-.1)nextT=c.currentTime+.05;
- while(nextT<c.currentTime+.15){const e=cur.ev[step],t=nextT-c.currentTime;
+ while(nextT<c.currentTime+.15){if(!seq.length)rebuildSeq();step=seq[seqIdx]??0;const e=cur.ev[step],t=nextT-c.currentTime;
   if(metOn&&step%cur.spb==0)click(Math.max(t,0),step%cur.barLen===0);
   if(e)for(const h of e)tone(freq(h.pad.n),Math.max(t,0),h.type);
-  q.push({at:nextT,step,e,st:auto?stageIdx:-1,lp:loops});nextT+=dt();step++;
-  if(step>=range[1]){
-   step=range[0];loops++;
+  q.push({at:nextT,step,e,st:auto?stageIdx:-1,lp:loops});nextT+=dt();seqIdx++;
+  if(seqIdx>=seq.length){
+   seqIdx=0;loops++;
    if(auto&&stageIdx<stages.length-1&&loops>=REPS){
     stageIdx++;loops=0;
     range=[stages[stageIdx].a,stages[stageIdx].b];
-    step=range[0];
+    rebuildSeq();seqIdx=0;
    }
   }
  }
@@ -449,10 +482,10 @@ function flash({step:s,e,st,lp}){
   clearTimeout(el._t);el.classList.remove('L','R','g');el.classList.add(h.hand);if(h.type=='g')el.classList.add('g');
   el._t=setTimeout(()=>el.classList.remove('L','R','g'),Math.min(220,dt()*900));
  }
-}function start(){ac();clearPads();step=range[0];loops=0;shownStage=-2;nextT=ctx.currentTime+.12;q=[];playing=true;timer=setInterval(sched,25);draw();$('play').textContent='■ Stop';$('play').classList.add('on')}
+}function start(){ac();clearPads();rebuildSeq();seqIdx=0;step=seq[0]||0;loops=0;shownStage=-2;nextT=ctx.currentTime+.12;q=[];playing=true;timer=setInterval(sched,25);draw();$('play').textContent='■ Stop';$('play').classList.add('on')}
 function stop(){playing=false;q=[];clearPads();clearInterval(timer);$('play').textContent='▶ Start';$('play').classList.remove('on')}
 $('play').onclick=()=>playing?stop():start();
-$('list').onchange=e=>{sel(+e.target.value);q=[];clearPads();if(playing){step=range[0];loops=0;shownStage=-2;nextT=Math.max(nextT,ctx.currentTime+.05)}};
+$('list').onchange=e=>{sel(+e.target.value);q=[];clearPads();if(playing){seqIdx=0;loops=0;shownStage=-2;nextT=Math.max(nextT,ctx.currentTime+.05)}};
 $('bpm').oninput=e=>$('bv').textContent=e.target.value+' BPM';
 $('m').onclick=()=>{$('bpm').value--;$('bpm').oninput({target:$('bpm')})};
 $('p').onclick=()=>{$('bpm').value++;$('bpm').oninput({target:$('bpm')})};
