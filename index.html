@@ -11,15 +11,16 @@
 <style>
 :root{--L:#2ecc71;--R:#3498db;--bg:#111418;--card:#1c2128;--tx:#e8eaed;--mu:#8b949e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow-y:auto}header,#info,#tab,#ctl{flex-shrink:0}header{flex-wrap:wrap}#stage{touch-action:none}.rim{pointer-events:none}#m,#p{min-width:44px;min-height:38px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;overflow-y:auto}header,#info,#tab,#ctl{flex-shrink:0}header{flex-wrap:wrap}#stage{touch-action:none}.rim{pointer-events:none}#m,#p{min-width:44px;min-height:34px}
 header{display:flex;gap:5px;align-items:center;padding:6px 8px;background:var(--card)}
 header h1{font-size:14px;margin:0;flex:1;white-space:nowrap}
 button,select,input{font:inherit;color:var(--tx)}
 button,select{background:#2b323b;border:0;border-radius:8px;padding:6px 9px;font-size:13px}
 button.on{background:#d29922;color:#000}
-#stage{flex:1 0 auto;min-height:290px;max-height:48dvh;display:flex;align-items:center;justify-content:center;padding:4px}
+#stage{flex:0 0 auto;min-height:270px;max-height:44dvh;display:flex;align-items:center;justify-content:center;padding:4px}
 svg{max-height:100%;max-width:100%;height:100%;width:auto}
 .pad{fill:url(#padg);stroke:#3d4957;stroke-width:2}.pad.silv{fill:url(#padSilv);stroke:#8f9ba8}
+.padn{fill:#7fd8ff;font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#090d12;stroke-width:2.5px}
 .padt{fill:#e6edf3;font-weight:600;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#090d12;stroke-width:3px}
 .pad.L{fill:var(--L)!important;stroke:#fff;stroke-width:3.5}.pad.R{fill:#38a6ff!important;stroke:#fff;stroke-width:3.5}
 .pad.g{opacity:.55}
@@ -32,9 +33,11 @@ svg{max-height:100%;max-width:100%;height:100%;width:auto}
 .mrow select{padding:6px 8px;min-width:74px}
 .rim{fill:none;stroke-width:5;stroke-dasharray:6 4;opacity:0}
 .rim.L{stroke:var(--L);opacity:1}.rim.R{stroke:var(--R);opacity:1}
-#info{padding:4px 10px;text-align:center;min-height:44px}
-#cur{font-weight:600}#cur a{color:#58a6ff;text-decoration:underline}#desc{color:#b0bac5;font-size:12px;margin:2px 0}#legend{color:var(--mu);font-size:11px}
-#tab{display:flex;flex-wrap:wrap;gap:10px 6px;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;max-height:135px;padding:10px 8px 4px}
+#info{padding:6px 10px 4px;text-align:center;min-height:40px}
+#cur{font-weight:600;line-height:1.4}#cur a{color:#58a6ff;text-decoration:underline}
+#cur a.ytbtn{display:inline-flex;align-items:center;gap:4px;background:#b91c1c;color:#fff;text-decoration:none;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600;margin-left:6px;vertical-align:middle}
+#desc{color:#b0bac5;font-size:12px;margin:3px 0}#legend{color:var(--mu);font-size:11px}
+#tab{display:flex;flex-wrap:wrap;gap:10px 6px;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;max-height:220px;padding:10px 8px 10px}
 .bar{display:flex;flex-wrap:wrap;gap:4px;row-gap:4px;max-width:100%;width:100%;padding:8px 4px 4px;border:1px solid #3a4350;border-radius:8px;position:relative}
 .bar.off{opacity:.3}
 .beat{display:flex;gap:1px}
@@ -42,13 +45,13 @@ svg{max-height:100%;max-width:100%;height:100%;width:auto}
 .c{flex:0 0 auto;min-width:26px;text-align:center;font-size:11px;padding:3px 2px;border-radius:5px;background:#252c35;color:var(--mu)}
 .c.L{background:var(--L);color:#000}.c.R{background:var(--R);color:#000}.c.RL{background:linear-gradient(135deg,var(--L) 50%,var(--R) 50%);color:#000;font-weight:600;min-width:44px}.c.now{outline:2px solid #fff}
 .c b{display:block;font-size:13px}
-#ctl{padding:6px 8px;background:var(--card);display:grid;gap:6px}
+#ctl{padding:5px 8px;background:var(--card);display:grid;gap:5px;border-bottom:1px solid #2b323b}
 .row{display:flex;gap:6px;align-items:center}
 .row input[type=range]{flex:1}
 #list{width:100%}
-#play{flex:1;font-size:17px;padding:9px 12px;background:#238636}
+#play{flex:1;font-size:16px;padding:7px 12px;background:#238636}
 #play.on{background:#da3633;color:#fff}
-#parts button{min-height:34px;padding:5px 9px}
+#parts button{min-height:32px;padding:4px 8px;font-size:12px}
 .pc{display:none}
 #side{display:flex;flex-direction:column;flex-shrink:0;min-height:0}
 @media (min-width:900px) and (orientation:landscape), (orientation:landscape) and (max-height:520px){
@@ -73,18 +76,20 @@ svg{max-height:100%;max-width:100%;height:100%;width:auto}
 <div id="modal" hidden></div>
 <div id="stage"><svg id="svg" viewBox="0 0 400 400"></svg></div>
 <div id="side">
-<div id="info"><div id="cur">Wybierz utwór i naciśnij Start</div><div id="desc"></div><div id="legend">🟩 lewa ręka · 🟦 prawa ręka · 🟩🟦 obie naraz · przerywany okrąg = bok (rim/slap) · przygaszony = ghost · Cz.N = fragment · 🎓 = po kawałku (4×)<span class="pc"> · Spacja start/stop, ↑↓ tempo, ←→ utwór, M metronom, R 180°, 1-9/0 części</span> · Dźwięki: FreePats Hang D minor (CC0)</div></div>
-<div id="tab"></div>
 <div id="ctl">
  <div class="row"><select id="lvl" style="flex:1;min-width:0"><option value="0">Wszystkie poziomy</option><option value="1">★ Bardzo łatwe</option><option value="2">★★ Łatwe</option><option value="3">★★★ Trudniejsze</option></select><select id="fam" style="flex:1;min-width:0"><option value="">Wszystkie kategorie</option></select><span id="cnt" style="color:var(--mu);font-size:12px;white-space:nowrap"></span></div>
  <select id="list"></select>
- <div class="row" id="parts" style="flex-wrap:wrap"></div>
  <div class="row"><button id="m">−</button><input id="bpm" type="range" min="30" max="200" value="70"><button id="p">+</button><span id="bv" style="width:70px;text-align:right">70 BPM</span></div>
  <div class="row"><button id="play">▶ Start</button></div>
+ <div class="row" id="parts" style="flex-wrap:wrap"></div>
 </div>
+<div id="info"><div id="cur">Wybierz utwór i naciśnij Start</div><div id="desc"></div><div id="legend">🟩 lewa ręka · 🟦 prawa ręka · 🟩🟦 obie naraz · przerywany okrąg = bok (rim/slap) · przygaszony = ghost · Cz.N = fragment · 🎓 = po kawałku (4×)<span class="pc"> · Spacja start/stop, ↑↓ tempo, ←→ utwór, M metronom, R 180°, 1-9/0 części</span> · Dźwięki: FreePats Hang D minor (CC0)</div></div>
+<div id="tab"></div>
 </div>
 <script src="rhythms.js"></script>
+<script src="yt_courses.js"></script>
 <script>
+const ALL=[...(typeof YT_COURSES!=='undefined'?YT_COURSES:[]),...(typeof RHYTHMS!=='undefined'?RHYTHMS:[])];
 const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function freq(n){
  const m=/^([A-G])(b|#)?(\d)$/.exec(n);
@@ -129,8 +134,8 @@ function build(){
   const inner=p.i===0
    ?'<circle cx="200" cy="200" r="25" fill="none" stroke="#0a1017" stroke-width="1.8" opacity="0.7" pointer-events="none"/><circle cx="200" cy="200" r="16" fill="none" stroke="#0a1017" stroke-width="1.8" opacity="0.7" pointer-events="none"/><circle cx="200" cy="200" r="8" fill="none" stroke="#0a1017" stroke-width="1.8" opacity="0.7" pointer-events="none"/>'
    :`<circle cx="${p.x}" cy="${p.y}" r="${(p.r*0.4).toFixed(1)}" fill="url(#dimple)" opacity="0.55" pointer-events="none"/>`;
-  const fs=p.r>=32?15:p.r>=23?13:11;
-  return `<g><circle id="pad${p.i}" class="pad${p.silver?' silv':''}" cx="${p.x}" cy="${p.y}" r="${p.r}" data-i="${p.i}"/>${inner}<circle id="rim${p.i}" class="rim" cx="${p.x}" cy="${p.y}" r="${p.r+4}"/><text class="padt" x="${p.x}" y="${p.y+5}" style="font-size:${fs}px">${p.n}</text></g>`;
+  const fs=p.r>=32?14:p.r>=23?12:10,nfs=p.r>=32?11:p.r>=23?9.5:8,ny=p.r>=32?-8:p.r>=23?-6:-5,ty=p.r>=32?9:p.r>=23?7:6,num=p.i===0?'D':String(p.i);
+  return `<g><circle id="pad${p.i}" class="pad${p.silver?' silv':''}" cx="${p.x}" cy="${p.y}" r="${p.r}" data-i="${p.i}"/>${inner}<circle id="rim${p.i}" class="rim" cx="${p.x}" cy="${p.y}" r="${p.r+4}"/><text class="padn" x="${p.x}" y="${p.y+ny}" style="font-size:${nfs}px">${num}</text><text class="padt" x="${p.x}" y="${p.y+ty}" style="font-size:${fs}px">${p.n}</text></g>`;
  }).join('');
  svg.querySelectorAll('.pad').forEach(e=>e.addEventListener('pointerdown',ev=>{ev.preventDefault();ac();tone(freq(pads[+e.dataset.i].n),0,'n')}));
  if(cur){compile();renderParts();renderTab();markRange();q=[];clearPads()}
@@ -162,9 +167,15 @@ function rname(r){return r.name+(r.mode12?' [11+1]':'')}
 function stars(n){return '★'.repeat(n)}
 function setInfo(){
  const el=$('cur');el.textContent='';
- el.append(stars(cur.lvl)+' '+rname(cur)+' ('+cur.bars.length+' t.) – źródło: ');
- if(/^https?:\/\//.test(cur.src)){const a=document.createElement('a');a.href=cur.src;a.target='_blank';a.rel='noopener noreferrer';a.textContent=cur.src.replace(/^https?:\/\/(www\.)?/,'').slice(0,48);el.append(a)}
- else el.append(cur.src);
+ const isYT=/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(cur.src||'');
+ el.append(stars(cur.lvl)+' '+rname(cur)+' ('+cur.bars.length+' t.)');
+ if(isYT){
+  const a=document.createElement('a');a.className='ytbtn';a.href=cur.src;a.target='_blank';a.rel='noopener noreferrer';a.textContent='📺 Otwórz lekcję na YT';el.append(a);
+ }else{
+  el.append(' – źródło: ');
+  if(/^https?:\/\//.test(cur.src)){const a=document.createElement('a');a.href=cur.src;a.target='_blank';a.rel='noopener noreferrer';a.textContent=cur.src.replace(/^https?:\/\/(www\.)?/,'').slice(0,48);el.append(a)}
+  else el.append(cur.src);
+ }
  const extra=(cur.mode12&&mode===10)?' (tryb 9+1: D5/E5 przeniesione oktawę niżej)':'';
  $('desc').textContent=(cur.desc||'')+extra;
 }
@@ -218,18 +229,30 @@ function markRange(r=range){
  });
 }
 function initFams(){
- const fams=[...new Set(RHYTHMS.map(r=>r.fam))].sort((a,b)=>a.localeCompare(b,'pl'));
- $('fam').innerHTML='<option value="">Wszystkie kategorie</option>'+fams.map(f=>`<option value="${f}">${f}</option>`).join('');
+ const counts={};
+ ALL.forEach(r=>{counts[r.fam]=(counts[r.fam]||0)+1});
+ const ytFams=Object.keys(counts).filter(f=>f.startsWith('YT-')).sort((a,b)=>{
+  const na=parseInt(a.slice(3),10)||0,nb=parseInt(b.slice(3),10)||0;
+  return na-nb||a.localeCompare(b,'pl');
+ });
+ const otherFams=Object.keys(counts).filter(f=>!f.startsWith('YT-')).sort((a,b)=>a.localeCompare(b,'pl'));
+ const opt=f=>`<option value="${f}">${f} (${counts[f]})</option>`;
+ let html=`<option value="">Wszystkie kategorie (${ALL.length})</option>`;
+ if(ytFams.length)html+=`<optgroup label="📺 Kursy YouTube (od najłatwiejszego)">${ytFams.map(opt).join('')}</optgroup>`;
+ if(otherFams.length)html+=`<optgroup label="🥁 Pozostałe rytmy">${otherFams.map(opt).join('')}</optgroup>`;
+ $('fam').innerHTML=html;
+ if(ytFams.length)$('fam').value=ytFams[0];
 }
 function populate(){
  const lv=+$('lvl').value,fm=$('fam').value;
- const items=RHYTHMS.map((r,i)=>({r,i})).filter(x=>(!lv||x.r.lvl===lv)&&(!fm||x.r.fam===fm));
- $('list').innerHTML=items.map(({r,i})=>`<option value="${i}">${stars(r.lvl)} ${rname(r)} (${r.bars.length} t.) [${r.fam}]</option>`).join('');
+ const items=ALL.map((r,i)=>({r,i})).filter(x=>(!lv||x.r.lvl===lv)&&(!fm||x.r.fam===fm));
+ const hideFam=fm.startsWith('YT-');
+ $('list').innerHTML=items.map(({r,i})=>`<option value="${i}">${stars(r.lvl)} ${rname(r)} (${r.bars.length} t.)${hideFam?'':' ['+r.fam+']'}</option>`).join('');
  $('cnt').textContent=`(${items.length})`;
  if(items.length)sel(items[0].i);
  if(playing){q=[];clearPads();step=range[0];loops=0;shownStage=-2;nextT=Math.max(nextT,ctx.currentTime+.05)}
 }
-function sel(i){cur=RHYTHMS[i];compile();auto=false;stages=buildStages(cur);stageIdx=0;loops=0;shownStage=-2;range=[0,cur.len];renderParts();renderTab();markRange();
+function sel(i){cur=ALL[i];compile();auto=false;stages=buildStages(cur);stageIdx=0;loops=0;shownStage=-2;range=[0,cur.len];renderParts();renderTab();markRange();
  $('bpm').value=cur.bpm;$('bv').textContent=cur.bpm+' BPM';}
 function cellHtml(e,j){
  if(!e)return `<div class="c" id="c${j}"><b>·</b></div>`;
