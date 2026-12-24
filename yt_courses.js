@@ -1,11 +1,120 @@
-// Handpan Trainer – D Kurd (7 pełnych kursów YouTube, 58 lekcji, 1:1 pod D Kurd 9+1)
+// Handpan Trainer – D Kurd (Test 1:1 YT PanScript + 7 kursów Wymyślone Neo)
 const YT_COURSES = [
   // =========================================================================
+  // Test 1:1 YT — Rosie Bergonzi Intermediate Kurd Play Along 6/8 (PanScript)
+  // =========================================================================
+  {
+    "name": "01. Siatka 6/8: Kropka (1) + X (4) (0:00)",
+    "fam": "Test 1:1 YT",
+    "lvl": 1,
+    "bpm": 60,
+    "beats": 2,
+    "spb": 3,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=DWwEO0a0PPI&t=0s",
+    "desc": "Dokładna siatka PanScript z intro filmu (0:00–0:09): 6 ósemek, czerwona kropka na 1 (bas akordu) i fioletowy X na 4 (slap). Cykl: Dm → Am → Bb → C.",
+    "bars": [
+      "R:D - - | L:4s - -",
+      "R:1 - - | R:5s - -",
+      "R:D - - | L:4s - -",
+      "R:3 - - | R:5s - -",
+      "R:D - - | L:4s - -",
+      "R:1 - - | R:5s - -",
+      "R:D - - | L:4s - -",
+      "R:3 - - | R:5s - -"
+    ]
+  },
+  {
+    "name": "02. One Note – pojedyncze nuty PanScript (0:28)",
+    "fam": "Test 1:1 YT",
+    "lvl": 1,
+    "bpm": 60,
+    "beats": 2,
+    "spb": 3,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=DWwEO0a0PPI&t=28s",
+    "desc": "Sekcja „one note” (0:28): po jednej czystej nucie na każdą ósemkę w 6/8 wyłącznie z pól PanScript dla Dm (D,1,4,6,8), Am (1,3,5,8,9), Bb (D,2,4,6) i C (3,5,7,9).",
+    "bars": [
+      "R:D L:4 R:1 | L:6 L:4 R:1",
+      "R:1 R:3 R:5 | L:8 R:5 R:3",
+      "R:D L:2 L:4 | L:6 L:4 L:2",
+      "R:3 R:5 R:7 | R:9 R:7 R:5",
+      "R:D L:4 R:1 | L:6 L:4 R:1",
+      "R:1 R:3 R:5 | L:8 R:5 R:3",
+      "R:D L:2 L:4 | L:6 L:4 L:2",
+      "R:3 R:5 R:7 | R:9 R:7 R:5"
+    ]
+  },
+  {
+    "name": "03. Two Notes – dwudźwięki R+L PanScript (0:48)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 60,
+    "beats": 2,
+    "spb": 3,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=DWwEO0a0PPI&t=48s",
+    "desc": "Sekcja „two notes” (0:48): dwudźwięki R+L na 1 i 4 złożone wyłącznie z pól diagramów PanScript w cyklu Dm → Am → Bb → C.",
+    "bars": [
+      "R:D+L:4 - R:1 | L:6+R:1 - L:4",
+      "R:1+R:5 - R:3 | L:8+R:5 - R:3",
+      "R:D+L:4 - L:2 | L:6+L:4 - L:2",
+      "R:3+R:7 - R:5 | R:9+R:7 - R:5",
+      "R:D+L:6 - R:1 | L:8+L:4 - R:1",
+      "R:1+L:8 - R:5 | R:9+R:3 - R:5",
+      "R:D+L:6 - L:4 | L:4+L:2 - L:6",
+      "R:3+R:9 - R:7 | R:7+R:5 - R:3"
+    ]
+  },
+  {
+    "name": "04. Arpeggios w górę i w dół PanScript (1:06)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 60,
+    "beats": 2,
+    "spb": 3,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=DWwEO0a0PPI&t=66s",
+    "desc": "Sekcja „arpeggios” (1:06–1:37): 6-nutowe arpeggia w górę (takty 1–4) i w dół (takty 5–8) wyłącznie po dokładnych polach PanScript każdego akordu.",
+    "bars": [
+      "R:D R:1 L:4 | L:6 L:8 L:6",
+      "R:1 R:3 R:5 | L:8 R:9 L:8",
+      "R:D L:2 L:4 | L:6 L:4 L:2",
+      "R:3 R:5 R:7 | R:9 R:7 R:5",
+      "L:8 L:6 L:4 | R:1 R:D R:1",
+      "R:9 L:8 R:5 | R:3 R:1 R:3",
+      "L:6 L:4 L:2 | R:D L:2 L:4",
+      "R:9 R:7 R:5 | R:3 R:5 R:7"
+    ]
+  },
+  {
+    "name": "05. Slow Down + Percussion 6/8 (3:22)",
+    "fam": "Test 1:1 YT",
+    "lvl": 2,
+    "bpm": 50,
+    "beats": 2,
+    "spb": 3,
+    "mode12": false,
+    "src": "https://www.youtube.com/watch?v=DWwEO0a0PPI&t=202s",
+    "desc": "Zwolniona sekcja 6/8 z perkusją (3:22–4:10): wyraźny slap (s) na 4 („X”) nad polami PanScript Dm → Am → Bb → C.",
+    "bars": [
+      "R:D L:4g R:1 | L:4s L:6 R:1g",
+      "R:1 R:3g R:5 | R:5s L:8 R:3g",
+      "R:D L:2g L:4 | L:4s L:6 L:2g",
+      "R:3 R:5g R:7 | R:5s R:9 R:7g",
+      "R:D+L:4 R:1g L:6 | L:4s L:8 R:1g",
+      "R:1+R:5 R:3g L:8 | R:5s R:9 R:5g",
+      "R:D+L:6 L:2g L:4 | L:4s L:6 L:2g",
+      "R:3+R:7 R:5g R:9 | R:5s R:7 R:3g"
+    ]
+  },
+
+// =========================================================================
   // YT-01: Podstawy D Kurd (Mark Perry) — 6 lekcji
   // =========================================================================
   {
     name: "01. Uderzenie i puls na Dingu (4/4)",
-    fam: "YT-01: Podstawy D Kurd (Mark Perry)",
+    fam: "Wymyślone Neo – YT-01: Podstawy D Kurd (Mark Perry)",
     lvl: 1,
     bpm: 66,
     beats: 4,
@@ -22,7 +131,7 @@ const YT_COURSES = [
   },
   {
     name: "02. Gra w górę i w dół skali D Kurd",
-    fam: "YT-01: Podstawy D Kurd (Mark Perry)",
+    fam: "Wymyślone Neo – YT-01: Podstawy D Kurd (Mark Perry)",
     lvl: 1,
     bpm: 72,
     beats: 4,
@@ -39,7 +148,7 @@ const YT_COURSES = [
   },
   {
     name: "03. Arpeggia jedną ręką",
-    fam: "YT-01: Podstawy D Kurd (Mark Perry)",
+    fam: "Wymyślone Neo – YT-01: Podstawy D Kurd (Mark Perry)",
     lvl: 1,
     bpm: 76,
     beats: 4,
@@ -56,7 +165,7 @@ const YT_COURSES = [
   },
   {
     name: "04. Arpeggia obiema rękami",
-    fam: "YT-01: Podstawy D Kurd (Mark Perry)",
+    fam: "Wymyślone Neo – YT-01: Podstawy D Kurd (Mark Perry)",
     lvl: 2,
     bpm: 80,
     beats: 4,
@@ -73,7 +182,7 @@ const YT_COURSES = [
   },
   {
     name: "05. The Groovy Turtle",
-    fam: "YT-01: Podstawy D Kurd (Mark Perry)",
+    fam: "Wymyślone Neo – YT-01: Podstawy D Kurd (Mark Perry)",
     lvl: 2,
     bpm: 84,
     beats: 4,
@@ -90,7 +199,7 @@ const YT_COURSES = [
   },
   {
     name: "06. Motyw Interstellar (3/4)",
-    fam: "YT-01: Podstawy D Kurd (Mark Perry)",
+    fam: "Wymyślone Neo – YT-01: Podstawy D Kurd (Mark Perry)",
     lvl: 2,
     bpm: 96,
     beats: 3,
@@ -111,7 +220,7 @@ const YT_COURSES = [
   // =========================================================================
   {
     name: "01. Puls: miary i przedtakty (Beats & Offbeats)",
-    fam: "YT-02: Handpan Fundamentals (Rosie Bergonzi)",
+    fam: "Wymyślone Neo – YT-02: Handpan Fundamentals (Rosie Bergonzi)",
     lvl: 1,
     bpm: 70,
     beats: 4,
@@ -128,7 +237,7 @@ const YT_COURSES = [
   },
   {
     name: "02. Trening 1: Beats & Offbeats",
-    fam: "YT-02: Handpan Fundamentals (Rosie Bergonzi)",
+    fam: "Wymyślone Neo – YT-02: Handpan Fundamentals (Rosie Bergonzi)",
     lvl: 1,
     bpm: 76,
     beats: 4,
@@ -145,7 +254,7 @@ const YT_COURSES = [
   },
   {
     name: "03. Szesnastki: wprowadzenie (Semiquavers)",
-    fam: "YT-02: Handpan Fundamentals (Rosie Bergonzi)",
+    fam: "Wymyślone Neo – YT-02: Handpan Fundamentals (Rosie Bergonzi)",
     lvl: 1,
     bpm: 72,
     beats: 4,
@@ -162,7 +271,7 @@ const YT_COURSES = [
   },
   {
     name: "04. Trening 2: Szesnastki (Say and Play)",
-    fam: "YT-02: Handpan Fundamentals (Rosie Bergonzi)",
+    fam: "Wymyślone Neo – YT-02: Handpan Fundamentals (Rosie Bergonzi)",
     lvl: 2,
     bpm: 78,
     beats: 4,
@@ -179,7 +288,7 @@ const YT_COURSES = [
   },
   {
     name: "05. Wprowadzenie do akcentów",
-    fam: "YT-02: Handpan Fundamentals (Rosie Bergonzi)",
+    fam: "Wymyślone Neo – YT-02: Handpan Fundamentals (Rosie Bergonzi)",
     lvl: 2,
     bpm: 80,
     beats: 4,
@@ -196,7 +305,7 @@ const YT_COURSES = [
   },
   {
     name: "06. Ghost Notes (ciche nuty)",
-    fam: "YT-02: Handpan Fundamentals (Rosie Bergonzi)",
+    fam: "Wymyślone Neo – YT-02: Handpan Fundamentals (Rosie Bergonzi)",
     lvl: 2,
     bpm: 82,
     beats: 4,
@@ -213,7 +322,7 @@ const YT_COURSES = [
   },
   {
     name: "07. Tłumienie i slapy (Muting Strokes)",
-    fam: "YT-02: Handpan Fundamentals (Rosie Bergonzi)",
+    fam: "Wymyślone Neo – YT-02: Handpan Fundamentals (Rosie Bergonzi)",
     lvl: 2,
     bpm: 82,
     beats: 4,
@@ -230,7 +339,7 @@ const YT_COURSES = [
   },
   {
     name: "08. Melodyczne tłumienie (Melodic Muting)",
-    fam: "YT-02: Handpan Fundamentals (Rosie Bergonzi)",
+    fam: "Wymyślone Neo – YT-02: Handpan Fundamentals (Rosie Bergonzi)",
     lvl: 2,
     bpm: 84,
     beats: 4,
@@ -247,7 +356,7 @@ const YT_COURSES = [
   },
   {
     name: "09. Rytm Clave (z Amy Naylor)",
-    fam: "YT-02: Handpan Fundamentals (Rosie Bergonzi)",
+    fam: "Wymyślone Neo – YT-02: Handpan Fundamentals (Rosie Bergonzi)",
     lvl: 2,
     bpm: 88,
     beats: 4,
@@ -264,7 +373,7 @@ const YT_COURSES = [
   },
   {
     name: "10. Technika Split Hand & 6/8 Play-Along",
-    fam: "YT-02: Handpan Fundamentals (Rosie Bergonzi)",
+    fam: "Wymyślone Neo – YT-02: Handpan Fundamentals (Rosie Bergonzi)",
     lvl: 3,
     bpm: 84,
     beats: 2,
@@ -289,7 +398,7 @@ const YT_COURSES = [
   // =========================================================================
   {
     name: "01. Podstawy rytmu na 8 (8 Count Intro)",
-    fam: "YT-03: Kurs 4/4 i rytmy (Handpan 360)",
+    fam: "Wymyślone Neo – YT-03: Kurs 4/4 i rytmy (Handpan 360)",
     lvl: 1,
     bpm: 68,
     beats: 4,
@@ -306,7 +415,7 @@ const YT_COURSES = [
   },
   {
     name: "02. Skala i ćwiczenie nr 1",
-    fam: "YT-03: Kurs 4/4 i rytmy (Handpan 360)",
+    fam: "Wymyślone Neo – YT-03: Kurs 4/4 i rytmy (Handpan 360)",
     lvl: 1,
     bpm: 74,
     beats: 4,
@@ -323,7 +432,7 @@ const YT_COURSES = [
   },
   {
     name: "03. Proste groove'y 4/4 – Cz. 1 (Rhythm & Fills)",
-    fam: "YT-03: Kurs 4/4 i rytmy (Handpan 360)",
+    fam: "Wymyślone Neo – YT-03: Kurs 4/4 i rytmy (Handpan 360)",
     lvl: 1,
     bpm: 78,
     beats: 4,
@@ -340,7 +449,7 @@ const YT_COURSES = [
   },
   {
     name: "04. Rytmy 4/4 – Cz. 2 (Up-Beat Accents)",
-    fam: "YT-03: Kurs 4/4 i rytmy (Handpan 360)",
+    fam: "Wymyślone Neo – YT-03: Kurs 4/4 i rytmy (Handpan 360)",
     lvl: 2,
     bpm: 82,
     beats: 4,
@@ -357,7 +466,7 @@ const YT_COURSES = [
   },
   {
     name: "05. Ozdobnik rytmiczny 3-3-2 (Flourish)",
-    fam: "YT-03: Kurs 4/4 i rytmy (Handpan 360)",
+    fam: "Wymyślone Neo – YT-03: Kurs 4/4 i rytmy (Handpan 360)",
     lvl: 2,
     bpm: 86,
     beats: 4,
@@ -374,7 +483,7 @@ const YT_COURSES = [
   },
   {
     name: "06. Uderzenie w krawędź (Shoulder Tone)",
-    fam: "YT-03: Kurs 4/4 i rytmy (Handpan 360)",
+    fam: "Wymyślone Neo – YT-03: Kurs 4/4 i rytmy (Handpan 360)",
     lvl: 2,
     bpm: 84,
     beats: 4,
@@ -391,7 +500,7 @@ const YT_COURSES = [
   },
   {
     name: "07. Rytm 3 + Paradiddle",
-    fam: "YT-03: Kurs 4/4 i rytmy (Handpan 360)",
+    fam: "Wymyślone Neo – YT-03: Kurs 4/4 i rytmy (Handpan 360)",
     lvl: 3,
     bpm: 88,
     beats: 4,
@@ -412,7 +521,7 @@ const YT_COURSES = [
   // =========================================================================
   {
     name: "01. Pierwszy rytm od zera",
-    fam: "YT-04: Kurs D Kurd od zera (Artemiy Starod)",
+    fam: "Wymyślone Neo – YT-04: Kurs D Kurd od zera (Artemiy Starod)",
     lvl: 1,
     bpm: 68,
     beats: 4,
@@ -429,7 +538,7 @@ const YT_COURSES = [
   },
   {
     name: "02. Akordy na D Kurd",
-    fam: "YT-04: Kurs D Kurd od zera (Artemiy Starod)",
+    fam: "Wymyślone Neo – YT-04: Kurs D Kurd od zera (Artemiy Starod)",
     lvl: 1,
     bpm: 72,
     beats: 4,
@@ -446,7 +555,7 @@ const YT_COURSES = [
   },
   {
     name: "03. Rytm afrykański – Cz. 1 (podstawa)",
-    fam: "YT-04: Kurs D Kurd od zera (Artemiy Starod)",
+    fam: "Wymyślone Neo – YT-04: Kurs D Kurd od zera (Artemiy Starod)",
     lvl: 2,
     bpm: 80,
     beats: 4,
@@ -463,7 +572,7 @@ const YT_COURSES = [
   },
   {
     name: "04. Rytm afrykański – Cz. 2 (żywy groove)",
-    fam: "YT-04: Kurs D Kurd od zera (Artemiy Starod)",
+    fam: "Wymyślone Neo – YT-04: Kurs D Kurd od zera (Artemiy Starod)",
     lvl: 2,
     bpm: 84,
     beats: 4,
@@ -480,7 +589,7 @@ const YT_COURSES = [
   },
   {
     name: "05. Rytm afrykański – Cz. 3 (finałowy rysunek)",
-    fam: "YT-04: Kurs D Kurd od zera (Artemiy Starod)",
+    fam: "Wymyślone Neo – YT-04: Kurs D Kurd od zera (Artemiy Starod)",
     lvl: 2,
     bpm: 88,
     beats: 4,
@@ -497,7 +606,7 @@ const YT_COURSES = [
   },
   {
     name: "06. Wschodni rytm Talla 8/8",
-    fam: "YT-04: Kurs D Kurd od zera (Artemiy Starod)",
+    fam: "Wymyślone Neo – YT-04: Kurs D Kurd od zera (Artemiy Starod)",
     lvl: 2,
     bpm: 92,
     beats: 4,
@@ -514,7 +623,7 @@ const YT_COURSES = [
   },
   {
     name: "07. Improwizacja na D Kurd",
-    fam: "YT-04: Kurs D Kurd od zera (Artemiy Starod)",
+    fam: "Wymyślone Neo – YT-04: Kurs D Kurd od zera (Artemiy Starod)",
     lvl: 3,
     bpm: 84,
     beats: 4,
@@ -535,7 +644,7 @@ const YT_COURSES = [
   // =========================================================================
   {
     name: "01. Day 1: Relax + Flow",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 1,
     bpm: 68,
     beats: 4,
@@ -552,7 +661,7 @@ const YT_COURSES = [
   },
   {
     name: "02. Day 2: Calm",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 1,
     bpm: 66,
     beats: 4,
@@ -569,7 +678,7 @@ const YT_COURSES = [
   },
   {
     name: "03. Day 3: Stillness",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 1,
     bpm: 64,
     beats: 4,
@@ -586,7 +695,7 @@ const YT_COURSES = [
   },
   {
     name: "04. Day 4: Creativity",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 1,
     bpm: 74,
     beats: 4,
@@ -603,7 +712,7 @@ const YT_COURSES = [
   },
   {
     name: "05. Day 5: Ease of Flow",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 2,
     bpm: 78,
     beats: 4,
@@ -620,7 +729,7 @@ const YT_COURSES = [
   },
   {
     name: "06. Day 6: Balance",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 2,
     bpm: 76,
     beats: 2,
@@ -641,7 +750,7 @@ const YT_COURSES = [
   },
   {
     name: "07. Day 7: Ease Tension",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 2,
     bpm: 74,
     beats: 4,
@@ -658,7 +767,7 @@ const YT_COURSES = [
   },
   {
     name: "08. Day 8: Deep Focus",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 2,
     bpm: 80,
     beats: 4,
@@ -675,7 +784,7 @@ const YT_COURSES = [
   },
   {
     name: "09. Day 9: Empty The Mind",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 2,
     bpm: 72,
     beats: 4,
@@ -692,7 +801,7 @@ const YT_COURSES = [
   },
   {
     name: "10. Day 10: Breathe (utwór)",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 2,
     bpm: 76,
     beats: 4,
@@ -713,7 +822,7 @@ const YT_COURSES = [
   },
   {
     name: "11. Day 11: Healing",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 2,
     bpm: 70,
     beats: 4,
@@ -730,7 +839,7 @@ const YT_COURSES = [
   },
   {
     name: "12. Day 12: Express",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 3,
     bpm: 86,
     beats: 4,
@@ -747,7 +856,7 @@ const YT_COURSES = [
   },
   {
     name: "13. Day 13: Melt Stress",
-    fam: "YT-05: Handpanuary D Kurd (Amy Naylor)",
+    fam: "Wymyślone Neo – YT-05: Handpanuary D Kurd (Amy Naylor)",
     lvl: 3,
     bpm: 82,
     beats: 4,
@@ -768,7 +877,7 @@ const YT_COURSES = [
   // =========================================================================
   {
     name: "01. Prosta melodia medytacyjna (D Kurd 10)",
-    fam: "YT-06: D Kurd 10 Tutorials (Malte Marten)",
+    fam: "Wymyślone Neo – YT-06: D Kurd 10 Tutorials (Malte Marten)",
     lvl: 1,
     bpm: 68,
     beats: 4,
@@ -785,7 +894,7 @@ const YT_COURSES = [
   },
   {
     name: "02. Favorite Pattern – Pierwsze kroki (00:43)",
-    fam: "YT-06: D Kurd 10 Tutorials (Malte Marten)",
+    fam: "Wymyślone Neo – YT-06: D Kurd 10 Tutorials (Malte Marten)",
     lvl: 2,
     bpm: 76,
     beats: 4,
@@ -802,7 +911,7 @@ const YT_COURSES = [
   },
   {
     name: "03. Favorite Pattern – Cały pattern (04:11)",
-    fam: "YT-06: D Kurd 10 Tutorials (Malte Marten)",
+    fam: "Wymyślone Neo – YT-06: D Kurd 10 Tutorials (Malte Marten)",
     lvl: 2,
     bpm: 84,
     beats: 4,
@@ -819,7 +928,7 @@ const YT_COURSES = [
   },
   {
     name: "04. Uplifting Pattern (D Kurd 10)",
-    fam: "YT-06: D Kurd 10 Tutorials (Malte Marten)",
+    fam: "Wymyślone Neo – YT-06: D Kurd 10 Tutorials (Malte Marten)",
     lvl: 2,
     bpm: 86,
     beats: 4,
@@ -836,7 +945,7 @@ const YT_COURSES = [
   },
   {
     name: "05. Progresja 3-3-2: Dm–Bb–C (01:58)",
-    fam: "YT-06: D Kurd 10 Tutorials (Malte Marten)",
+    fam: "Wymyślone Neo – YT-06: D Kurd 10 Tutorials (Malte Marten)",
     lvl: 2,
     bpm: 86,
     beats: 4,
@@ -857,7 +966,7 @@ const YT_COURSES = [
   },
   {
     name: "06. Progresja 3-3-2: Wysokie nuty (05:08)",
-    fam: "YT-06: D Kurd 10 Tutorials (Malte Marten)",
+    fam: "Wymyślone Neo – YT-06: D Kurd 10 Tutorials (Malte Marten)",
     lvl: 2,
     bpm: 88,
     beats: 4,
@@ -878,7 +987,7 @@ const YT_COURSES = [
   },
   {
     name: "07. The Trance Groove",
-    fam: "YT-06: D Kurd 10 Tutorials (Malte Marten)",
+    fam: "Wymyślone Neo – YT-06: D Kurd 10 Tutorials (Malte Marten)",
     lvl: 3,
     bpm: 96,
     beats: 4,
@@ -895,7 +1004,7 @@ const YT_COURSES = [
   },
   {
     name: "08. Caribbean Rhythm na D Kurd",
-    fam: "YT-06: D Kurd 10 Tutorials (Malte Marten)",
+    fam: "Wymyślone Neo – YT-06: D Kurd 10 Tutorials (Malte Marten)",
     lvl: 3,
     bpm: 92,
     beats: 4,
@@ -916,7 +1025,7 @@ const YT_COURSES = [
   // =========================================================================
   {
     name: "01. Hand-2-Hand Playing",
-    fam: "YT-07: Handpan Dojo Lessons (David Kuckhermann)",
+    fam: "Wymyślone Neo – YT-07: Handpan Dojo Lessons (David Kuckhermann)",
     lvl: 1,
     bpm: 76,
     beats: 4,
@@ -933,7 +1042,7 @@ const YT_COURSES = [
   },
   {
     name: "02. Backbeat Groove",
-    fam: "YT-07: Handpan Dojo Lessons (David Kuckhermann)",
+    fam: "Wymyślone Neo – YT-07: Handpan Dojo Lessons (David Kuckhermann)",
     lvl: 2,
     bpm: 84,
     beats: 4,
@@ -950,7 +1059,7 @@ const YT_COURSES = [
   },
   {
     name: "03. Top 5 Grooves (minikompozycja)",
-    fam: "YT-07: Handpan Dojo Lessons (David Kuckhermann)",
+    fam: "Wymyślone Neo – YT-07: Handpan Dojo Lessons (David Kuckhermann)",
     lvl: 2,
     bpm: 88,
     beats: 4,
@@ -967,7 +1076,7 @@ const YT_COURSES = [
   },
   {
     name: "04. Onoleo 6/8 Groove",
-    fam: "YT-07: Handpan Dojo Lessons (David Kuckhermann)",
+    fam: "Wymyślone Neo – YT-07: Handpan Dojo Lessons (David Kuckhermann)",
     lvl: 2,
     bpm: 86,
     beats: 2,
@@ -988,7 +1097,7 @@ const YT_COURSES = [
   },
   {
     name: "05. Irański rytm 6-beat",
-    fam: "YT-07: Handpan Dojo Lessons (David Kuckhermann)",
+    fam: "Wymyślone Neo – YT-07: Handpan Dojo Lessons (David Kuckhermann)",
     lvl: 3,
     bpm: 90,
     beats: 3,
@@ -1005,7 +1114,7 @@ const YT_COURSES = [
   },
   {
     name: "06. Fast Rolls (5 kroków)",
-    fam: "YT-07: Handpan Dojo Lessons (David Kuckhermann)",
+    fam: "Wymyślone Neo – YT-07: Handpan Dojo Lessons (David Kuckhermann)",
     lvl: 3,
     bpm: 92,
     beats: 4,
@@ -1022,7 +1131,7 @@ const YT_COURSES = [
   },
   {
     name: "07. Niezależność rąk i improwizacja",
-    fam: "YT-07: Handpan Dojo Lessons (David Kuckhermann)",
+    fam: "Wymyślone Neo – YT-07: Handpan Dojo Lessons (David Kuckhermann)",
     lvl: 3,
     bpm: 90,
     beats: 4,

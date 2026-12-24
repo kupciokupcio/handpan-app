@@ -231,22 +231,23 @@ function markRange(r=range){
 function initFams(){
  const counts={};
  ALL.forEach(r=>{counts[r.fam]=(counts[r.fam]||0)+1});
- const ytFams=Object.keys(counts).filter(f=>f.startsWith('YT-')).sort((a,b)=>{
-  const na=parseInt(a.slice(3),10)||0,nb=parseInt(b.slice(3),10)||0;
-  return na-nb||a.localeCompare(b,'pl');
- });
- const otherFams=Object.keys(counts).filter(f=>!f.startsWith('YT-')).sort((a,b)=>a.localeCompare(b,'pl'));
+ const ytNum=s=>{const m=/YT-(\d+)/.exec(s);return m?+m[1]:0};
+ const testFams=Object.keys(counts).filter(f=>f.startsWith('Test 1:1')).sort((a,b)=>a.localeCompare(b,'pl'));
+ const neoFams=Object.keys(counts).filter(f=>f.startsWith('Wymyślone Neo')).sort((a,b)=>ytNum(a)-ytNum(b)||a.localeCompare(b,'pl'));
+ const otherFams=Object.keys(counts).filter(f=>!f.startsWith('Test 1:1')&&!f.startsWith('Wymyślone Neo')).sort((a,b)=>a.localeCompare(b,'pl'));
  const opt=f=>`<option value="${f}">${f} (${counts[f]})</option>`;
  let html=`<option value="">Wszystkie kategorie (${ALL.length})</option>`;
- if(ytFams.length)html+=`<optgroup label="📺 Kursy YouTube (od najłatwiejszego)">${ytFams.map(opt).join('')}</optgroup>`;
+ if(testFams.length)html+=`<optgroup label="✅ Test 1:1 YT (z ekranu filmu)">${testFams.map(opt).join('')}</optgroup>`;
+ if(neoFams.length)html+=`<optgroup label="📺 Kursy YT (Wymyślone Neo)">${neoFams.map(opt).join('')}</optgroup>`;
  if(otherFams.length)html+=`<optgroup label="🥁 Pozostałe rytmy">${otherFams.map(opt).join('')}</optgroup>`;
  $('fam').innerHTML=html;
- if(ytFams.length)$('fam').value=ytFams[0];
+ if(testFams.length)$('fam').value=testFams[0];
+ else if(neoFams.length)$('fam').value=neoFams[0];
 }
 function populate(){
  const lv=+$('lvl').value,fm=$('fam').value;
  const items=ALL.map((r,i)=>({r,i})).filter(x=>(!lv||x.r.lvl===lv)&&(!fm||x.r.fam===fm));
- const hideFam=fm.startsWith('YT-');
+ const hideFam=/^(Test 1:1|Wymyślone Neo|YT-)/.test(fm);
  $('list').innerHTML=items.map(({r,i})=>`<option value="${i}">${stars(r.lvl)} ${rname(r)} (${r.bars.length} t.)${hideFam?'':' ['+r.fam+']'}</option>`).join('');
  $('cnt').textContent=`(${items.length})`;
  if(items.length)sel(items[0].i);
